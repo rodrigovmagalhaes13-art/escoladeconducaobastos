@@ -22,26 +22,27 @@ function Home() {
       <SiteNav />
 
       {/* Hero */}
-      <section className="relative h-screen flex flex-col justify-end pb-24 px-6 overflow-hidden">
+      <section className="relative min-h-[100dvh] flex flex-col justify-end pt-32 pb-16 md:pb-24 px-6 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <img src={heroImg} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
         </div>
         <div className="max-w-7xl mx-auto w-full animate-fade-up">
-          <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Porto · Desde 1956</span>
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter mb-8 text-balance leading-[0.9]">
+          <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-4 md:mb-6">Porto · Desde 1956</span>
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-extrabold tracking-tighter mb-6 md:mb-8 text-balance leading-[0.9]">
             Escola de<br />Condução<br />Bastos.
           </h1>
-          <div className="flex flex-wrap gap-4">
-            <Link to="/marcar" className="px-10 py-5 bg-primary text-primary-foreground font-bold uppercase tracking-widest text-sm hover:brightness-110 transition-all">
+          <div className="flex flex-wrap gap-3 md:gap-4">
+            <Link to="/marcar" className="px-6 md:px-10 py-4 md:py-5 bg-primary text-primary-foreground font-bold uppercase tracking-widest text-xs md:text-sm hover:brightness-110 transition-all">
               Marcar Aula
             </Link>
-            <Link to="/auth" className="px-10 py-5 bg-foreground text-background font-bold uppercase tracking-widest text-sm hover:opacity-90 transition-all">
+            <Link to="/auth" className="px-6 md:px-10 py-4 md:py-5 bg-foreground text-background font-bold uppercase tracking-widest text-xs md:text-sm hover:opacity-90 transition-all">
               Área da Escola
             </Link>
           </div>
         </div>
       </section>
+
 
       {/* História */}
       <section id="sobre" className="py-32 px-6 bg-foreground text-background">
