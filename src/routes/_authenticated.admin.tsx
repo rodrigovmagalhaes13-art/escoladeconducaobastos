@@ -304,6 +304,11 @@ function AulasTab() {
     if (error) { toast.error("Erro."); return; }
     toast.success("Eliminada."); load();
   }
+  async function decidir(id: string, novo: "aceite" | "recusada") {
+    const { error } = await supabase.from("aulas").update({ estado: novo }).eq("id", id);
+    if (error) { toast.error("Erro."); return; }
+    toast.success(novo === "aceite" ? "Aula aceite." : "Aula recusada."); load();
+  }
 
   return (
     <div>
@@ -335,7 +340,13 @@ function AulasTab() {
             <div className="col-span-2 font-mono text-xs">{a.data}</div>
             <div className="col-span-1 font-mono text-xs">{a.hora.slice(0, 5)}</div>
             <div className="col-span-1"><EstadoBadge estado={a.estado} /></div>
-            <div className="col-span-2 flex justify-end gap-2">
+            <div className="col-span-2 flex justify-end gap-1 flex-wrap">
+              {a.estado === "pendente" && (
+                <>
+                  <button onClick={() => decidir(a.id, "aceite")} className="px-2 py-1 text-[10px] font-bold uppercase tracking-widest bg-green-600 text-white hover:brightness-110">Aceitar</button>
+                  <button onClick={() => decidir(a.id, "recusada")} className="px-2 py-1 text-[10px] font-bold uppercase tracking-widest bg-destructive text-destructive-foreground hover:brightness-110">Recusar</button>
+                </>
+              )}
               <button onClick={() => cancelar(a.id)} className="px-2 py-1 text-[10px] uppercase tracking-widest border border-border hover:bg-secondary">Cancelar</button>
               <button onClick={() => eliminar(a.id)} className="px-2 py-1 text-[10px] uppercase tracking-widest border border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground">Apagar</button>
             </div>
