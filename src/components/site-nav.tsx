@@ -20,13 +20,13 @@ export function SiteNav() {
         <div className="flex items-center gap-3">
           <Link
             to="/auth"
-            className="px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-foreground text-background hover:opacity-90 transition-all"
+            className="px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-foreground text-white hover:opacity-90 transition-all"
           >
             Área da Escola
           </Link>
           <Link
             to="/marcar"
-            className="hidden sm:inline-flex px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-primary text-primary-foreground hover:brightness-110 transition-all"
+            className="hidden sm:inline-flex px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-primary text-white hover:brightness-110 transition-all"
           >
             Marcar Aula
           </Link>

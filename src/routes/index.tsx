@@ -34,10 +34,10 @@ function Home() {
             Escola de<br />Condução<br />Bastos.
           </h1>
           <div className="flex flex-wrap gap-3 md:gap-4">
-            <Link to="/marcar" className="px-6 md:px-10 py-4 md:py-5 bg-primary text-primary-foreground font-bold uppercase tracking-widest text-xs md:text-sm hover:brightness-110 transition-all">
+            <Link to="/marcar" className="px-6 md:px-10 py-4 md:py-5 bg-primary text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:brightness-110 transition-all">
               Marcar Aula
             </Link>
-            <Link to="/auth" className="px-6 md:px-10 py-4 md:py-5 bg-foreground text-background font-bold uppercase tracking-widest text-xs md:text-sm hover:opacity-90 transition-all">
+            <Link to="/auth" className="px-6 md:px-10 py-4 md:py-5 bg-foreground text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:opacity-90 transition-all">
               Área da Escola
             </Link>
           </div>
