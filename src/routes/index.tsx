@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
-import heroImg from "@/assets/hero.jpg";
+import heroImg from "@/assets/hero-bastos-bright.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,12 +22,13 @@ function Home() {
       <SiteNav />
 
       {/* Hero */}
-      <section className="relative min-h-[100dvh] flex flex-col justify-end pt-32 pb-16 md:pb-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img src={heroImg} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+      <section className="relative flex min-h-[560px] flex-col justify-center px-6 pb-14 pt-28 sm:min-h-[620px] md:min-h-[720px] md:justify-end md:pb-20 lg:min-h-[calc(100dvh-1px)] lg:pb-24 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src={heroImg} alt="" className="w-full h-full object-cover object-[58%_center] md:object-center" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/25" />
         </div>
-        <div className="max-w-7xl mx-auto w-full animate-fade-up">
+        <div className="relative z-10 max-w-7xl mx-auto w-full animate-fade-up">
           <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-4 md:mb-6">Porto · Desde 1956</span>
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-extrabold tracking-tighter mb-6 md:mb-8 text-balance leading-[0.9]">
             Escola de<br />Condução<br />Bastos.
