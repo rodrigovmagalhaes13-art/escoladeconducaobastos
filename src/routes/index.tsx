@@ -27,7 +27,7 @@ function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
         </div>
         <div className="max-w-7xl mx-auto w-full animate-fade-up">
-          <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Porto · Desde 1985</span>
+          <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Porto · Desde 1956</span>
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter mb-8 text-balance leading-[0.9]">
             Escola de<br />Condução<br />Bastos.
           </h1>
@@ -47,15 +47,15 @@ function Home() {
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
           <div>
             <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Legado & Rigor</span>
-            <h2 className="text-5xl font-extrabold tracking-tighter mb-8">Quatro décadas a guiar o Porto.</h2>
+            <h2 className="text-5xl font-extrabold tracking-tighter mb-8">Sete décadas a guiar o Porto.</h2>
             <div className="space-y-6 text-lg text-background/70 font-light leading-relaxed">
-              <p>Fundada no Porto, a Escola de Condução Bastos nasceu da premissa de que conduzir não é apenas uma licença — é uma responsabilidade técnica elevada ao estatuto de arte.</p>
+              <p>Fundada no Porto em 1956, a Escola de Condução Bastos nasceu da premissa de que conduzir não é apenas uma licença — é uma responsabilidade técnica elevada ao estatuto de arte.</p>
               <p>Hoje somos referência em Portugal pela frota moderna e por uma equipa de instrutores dedicada à performance e à segurança máxima dos nossos alunos.</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-px bg-background/10">
             {[
-              ["40+", "Anos de experiência"],
+              ["70+", "Anos de experiência"],
               ["4", "Instrutores certificados"],
               ["96%", "Taxa de aprovação"],
               ["12k+", "Cartas emitidas"],
