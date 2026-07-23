@@ -53,15 +53,12 @@ function MarcarPratica() {
     if (!aluno || !instrutorId || !data || !hora) { toast.error("Preencha todos os campos."); return; }
     if (!aceite) { toast.error("Deve aceitar o aviso antes de continuar."); return; }
     setLoading(true);
-    const { data: dup } = await supabase.from("aulas")
-      .select("id").eq("aluno_id", aluno.id).eq("tipo", "pratica").eq("data", data).eq("hora", hora);
-    if (dup && dup.length > 0) { setLoading(false); toast.error("Já tem um pedido para este horário."); return; }
-    const { error } = await supabase.from("aulas").insert({
-      aluno_id: aluno.id, instrutor_id: instrutorId, tipo: "pratica",
-      data, hora, estado: "pendente",
+    const { error } = await supabase.rpc("criar_aula_pratica", {
+      _aluno_id: aluno.id, _nif: aluno.nif,
+      _instrutor_id: instrutorId, _data: data, _hora: hora,
     });
     setLoading(false);
-    if (error) { toast.error("Erro ao enviar pedido."); return; }
+    if (error) { toast.error(error.message || "Erro ao enviar pedido."); return; }
     toast.success("O pedido foi enviado ao instrutor. Aguarde confirmação.");
     sessionStorage.removeItem("aluno");
     navigate({ to: "/" });
