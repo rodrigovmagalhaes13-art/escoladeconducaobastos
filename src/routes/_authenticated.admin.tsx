@@ -304,6 +304,11 @@ function AulasTab() {
     if (error) { toast.error("Erro."); return; }
     toast.success("Eliminada."); load();
   }
+  async function decidir(id: string, novo: "aceite" | "recusada") {
+    const { error } = await supabase.from("aulas").update({ estado: novo }).eq("id", id);
+    if (error) { toast.error("Erro."); return; }
+    toast.success(novo === "aceite" ? "Aula aceite." : "Aula recusada."); load();
+  }
 
   return (
     <div>
