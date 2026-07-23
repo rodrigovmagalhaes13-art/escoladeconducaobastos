@@ -27,15 +27,11 @@ function MarcarTeorica() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase
-        .from("aulas")
-        .select("data, hora, estado")
-        .eq("tipo", "teorica")
-        .in("estado", ["pendente", "aceite", "concluida"]);
+      const { data } = await supabase.rpc("contar_teorica");
       const map: Record<string, number> = {};
-      (data ?? []).forEach((a) => {
+      (data ?? []).forEach((a: { data: string; hora: string; ocupacao: number }) => {
         const k = `${a.data}_${a.hora.slice(0, 5)}`;
-        map[k] = (map[k] ?? 0) + 1;
+        map[k] = Number(a.ocupacao);
       });
       setOcupacoes(map);
     })();
