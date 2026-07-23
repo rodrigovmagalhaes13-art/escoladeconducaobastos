@@ -27,7 +27,7 @@ function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
         </div>
         <div className="max-w-7xl mx-auto w-full animate-fade-up">
-          <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Porto · Desde 1985</span>
+          <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Porto · Desde 1956</span>
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter mb-8 text-balance leading-[0.9]">
             Escola de<br />Condução<br />Bastos.
           </h1>
