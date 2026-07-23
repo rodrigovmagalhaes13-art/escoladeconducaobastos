@@ -1,0 +1,49 @@
+import { Link } from "@tanstack/react-router";
+
+export function SiteNav() {
+  return (
+    <nav className="fixed top-0 w-full z-50 border-b border-foreground/5 bg-background/80 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <Link to="/" className="text-xl font-extrabold tracking-tighter uppercase">
+          Bastos
+        </Link>
+        <div className="hidden md:flex gap-8 text-xs font-medium uppercase tracking-widest">
+          <a href="/#categorias" className="hover:text-primary transition-colors">Categorias</a>
+          <a href="/#sobre" className="hover:text-primary transition-colors">Sobre Nós</a>
+          <a href="/#contactos" className="hover:text-primary transition-colors">Contactos</a>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link
+            to="/auth"
+            className="px-5 py-2.5 text-xs font-bold uppercase tracking-widest border border-foreground/10 hover:bg-foreground hover:text-background transition-all"
+          >
+            Área da Escola
+          </Link>
+          <Link
+            to="/marcar"
+            className="hidden sm:inline-flex px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-primary text-primary-foreground hover:brightness-110 transition-all"
+          >
+            Marcar Aula
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="py-12 px-6 border-t border-border">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="text-xl font-extrabold uppercase tracking-tighter">Bastos</div>
+        <div className="text-[10px] font-mono text-muted-foreground uppercase tracking-[0.2em]">
+          © {new Date().getFullYear()} Escola de Condução Bastos · Porto
+        </div>
+        <div className="flex gap-4 text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+          <a href="#" className="hover:text-foreground">Privacidade</a>
+          <a href="#" className="hover:text-foreground">Livro de Reclamações</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
