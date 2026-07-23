@@ -15,6 +15,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MarcarTeoricaRouteImport } from './routes/marcar.teorica'
 import { Route as MarcarPraticaRouteImport } from './routes/marcar.pratica'
+import { Route as MarcarCancelarRouteImport } from './routes/marcar.cancelar'
 import { Route as AuthenticatedInstrutorRouteImport } from './routes/_authenticated.instrutor'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 
@@ -47,6 +48,11 @@ const MarcarPraticaRoute = MarcarPraticaRouteImport.update({
   path: '/pratica',
   getParentRoute: () => MarcarRoute,
 } as any)
+const MarcarCancelarRoute = MarcarCancelarRouteImport.update({
+  id: '/cancelar',
+  path: '/cancelar',
+  getParentRoute: () => MarcarRoute,
+} as any)
 const AuthenticatedInstrutorRoute = AuthenticatedInstrutorRouteImport.update({
   id: '/instrutor',
   path: '/instrutor',
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/marcar': typeof MarcarRouteWithChildren
   '/admin': typeof AuthenticatedAdminRoute
   '/instrutor': typeof AuthenticatedInstrutorRoute
+  '/marcar/cancelar': typeof MarcarCancelarRoute
   '/marcar/pratica': typeof MarcarPraticaRoute
   '/marcar/teorica': typeof MarcarTeoricaRoute
 }
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/marcar': typeof MarcarRouteWithChildren
   '/admin': typeof AuthenticatedAdminRoute
   '/instrutor': typeof AuthenticatedInstrutorRoute
+  '/marcar/cancelar': typeof MarcarCancelarRoute
   '/marcar/pratica': typeof MarcarPraticaRoute
   '/marcar/teorica': typeof MarcarTeoricaRoute
 }
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/marcar': typeof MarcarRouteWithChildren
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/instrutor': typeof AuthenticatedInstrutorRoute
+  '/marcar/cancelar': typeof MarcarCancelarRoute
   '/marcar/pratica': typeof MarcarPraticaRoute
   '/marcar/teorica': typeof MarcarTeoricaRoute
 }
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
     | '/marcar'
     | '/admin'
     | '/instrutor'
+    | '/marcar/cancelar'
     | '/marcar/pratica'
     | '/marcar/teorica'
   fileRoutesByTo: FileRoutesByTo
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
     | '/marcar'
     | '/admin'
     | '/instrutor'
+    | '/marcar/cancelar'
     | '/marcar/pratica'
     | '/marcar/teorica'
   id:
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
     | '/marcar'
     | '/_authenticated/admin'
     | '/_authenticated/instrutor'
+    | '/marcar/cancelar'
     | '/marcar/pratica'
     | '/marcar/teorica'
   fileRoutesById: FileRoutesById
@@ -169,6 +181,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarcarPraticaRouteImport
       parentRoute: typeof MarcarRoute
     }
+    '/marcar/cancelar': {
+      id: '/marcar/cancelar'
+      path: '/cancelar'
+      fullPath: '/marcar/cancelar'
+      preLoaderRoute: typeof MarcarCancelarRouteImport
+      parentRoute: typeof MarcarRoute
+    }
     '/_authenticated/instrutor': {
       id: '/_authenticated/instrutor'
       path: '/instrutor'
@@ -201,11 +220,13 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 )
 
 interface MarcarRouteChildren {
+  MarcarCancelarRoute: typeof MarcarCancelarRoute
   MarcarPraticaRoute: typeof MarcarPraticaRoute
   MarcarTeoricaRoute: typeof MarcarTeoricaRoute
 }
 
 const MarcarRouteChildren: MarcarRouteChildren = {
+  MarcarCancelarRoute: MarcarCancelarRoute,
   MarcarPraticaRoute: MarcarPraticaRoute,
   MarcarTeoricaRoute: MarcarTeoricaRoute,
 }
