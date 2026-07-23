@@ -28,19 +28,20 @@ function MarcarIndex() {
     if (!nome.trim() || !nif.trim()) { toast.error("Preencha nome e NIF."); return; }
     if (!/^\d{9}$/.test(nif.trim())) { toast.error("NIF deve ter 9 dígitos."); return; }
     setLoading(true);
-    const { data, error } = await supabase
-      .from("alunos")
-      .select("id, nome_completo, nif, categoria")
-      .eq("nif", nif.trim())
-      .ilike("nome_completo", nome.trim())
-      .maybeSingle();
-    setLoading(false);
-    if (error) { toast.error("Erro ao consultar. Tente novamente."); return; }
-    if (!data) {
-      toast.error("Aluno não encontrado. Contacte a secretaria da Escola de Condução Bastos.");
-      return;
+    // Upsert por NIF: cria o aluno se ainda não existir
+    const { data: existente } = await supabase
+      .from("alunos").select("id, nome_completo, nif, categoria")
+      .eq("nif", nif.trim()).maybeSingle();
+    let aluno = existente;
+    if (!aluno) {
+      const { data: novo, error } = await supabase.from("alunos")
+        .insert({ nome_completo: nome.trim(), nif: nif.trim(), categoria: "B" })
+        .select("id, nome_completo, nif, categoria").single();
+      if (error || !novo) { setLoading(false); toast.error("Não foi possível registar. Tente novamente."); return; }
+      aluno = novo;
     }
-    sessionStorage.setItem("aluno", JSON.stringify(data));
+    setLoading(false);
+    sessionStorage.setItem("aluno", JSON.stringify(aluno));
     navigate({ to: tipo === "teorica" ? "/marcar/teorica" : "/marcar/pratica" });
   }
 
