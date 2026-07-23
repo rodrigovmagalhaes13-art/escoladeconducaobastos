@@ -78,12 +78,15 @@ function Home() {
             <h2 className="text-5xl font-extrabold tracking-tighter">Categorias</h2>
             <span className="font-mono text-xs text-muted-foreground">[ CARTAS DISPONÍVEIS ]</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-border border border-border">
             {[
-              { code: "A1/A2", title: "Motociclos Ligeiros", desc: "Motociclos ligeiros e de média cilindrada.", idade: "16" },
-              { code: "B", title: "Ligeiros", desc: "Automóveis ligeiros até 3500 kg. A carta padrão.", idade: "18" },
-              { code: "C/CE", title: "Pesados de Mercadorias", desc: "Pesados de mercadorias e conjuntos articulados.", idade: "21" },
+              { code: "A1", title: "Motociclos Ligeiros", desc: "Motociclos até 125 cm³ e 11 kW.", idade: "16" },
+              { code: "A2", title: "Motociclos Médios", desc: "Motociclos até 35 kW de potência.", idade: "18" },
+              { code: "B", title: "Ligeiros", desc: "Automóveis ligeiros até 3500 kg.", idade: "18" },
+              { code: "C", title: "Pesados de Mercadorias", desc: "Pesados de mercadorias acima de 3500 kg.", idade: "21" },
+              { code: "CE", title: "Pesados com Reboque", desc: "Pesados de mercadorias com reboque.", idade: "21" },
             ].map((c, i) => (
+
               <div key={c.code} className="bg-background p-10 hover:bg-secondary transition-colors group">
                 <span className="font-mono text-primary text-sm">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-4xl font-extrabold mt-4 mb-2 tracking-tighter">Cat. {c.code}</h3>
