@@ -39,19 +39,19 @@ const MarcarIndexRoute = MarcarIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarcarTeoricaRoute = MarcarTeoricaRouteImport.update({
-  id: '/teorica',
-  path: '/teorica',
-  getParentRoute: () => MarcarRoute,
+  id: '/marcar/teorica',
+  path: '/marcar/teorica',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const MarcarPraticaRoute = MarcarPraticaRouteImport.update({
-  id: '/pratica',
-  path: '/pratica',
-  getParentRoute: () => MarcarRoute,
+  id: '/marcar/pratica',
+  path: '/marcar/pratica',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const MarcarCancelarRoute = MarcarCancelarRouteImport.update({
-  id: '/cancelar',
-  path: '/cancelar',
-  getParentRoute: () => MarcarRoute,
+  id: '/marcar/cancelar',
+  path: '/marcar/cancelar',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedInstrutorRoute = AuthenticatedInstrutorRouteImport.update({
   id: '/instrutor',
@@ -134,6 +134,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AuthRoute: typeof AuthRoute
+  MarcarCancelarRoute: typeof MarcarCancelarRoute
+  MarcarPraticaRoute: typeof MarcarPraticaRoute
+  MarcarTeoricaRoute: typeof MarcarTeoricaRoute
   MarcarIndexRoute: typeof MarcarIndexRoute
 }
 
@@ -169,24 +172,24 @@ declare module '@tanstack/react-router' {
     }
     '/marcar/teorica': {
       id: '/marcar/teorica'
-      path: '/teorica'
+      path: '/marcar/teorica'
       fullPath: '/marcar/teorica'
       preLoaderRoute: typeof MarcarTeoricaRouteImport
-      parentRoute: typeof MarcarRoute
+      parentRoute: typeof rootRouteImport
     }
     '/marcar/pratica': {
       id: '/marcar/pratica'
-      path: '/pratica'
+      path: '/marcar/pratica'
       fullPath: '/marcar/pratica'
       preLoaderRoute: typeof MarcarPraticaRouteImport
-      parentRoute: typeof MarcarRoute
+      parentRoute: typeof rootRouteImport
     }
     '/marcar/cancelar': {
       id: '/marcar/cancelar'
-      path: '/cancelar'
+      path: '/marcar/cancelar'
       fullPath: '/marcar/cancelar'
       preLoaderRoute: typeof MarcarCancelarRouteImport
-      parentRoute: typeof MarcarRoute
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/instrutor': {
       id: '/_authenticated/instrutor'
@@ -223,18 +226,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AuthRoute: AuthRoute,
+  MarcarCancelarRoute: MarcarCancelarRoute,
+  MarcarPraticaRoute: MarcarPraticaRoute,
+  MarcarTeoricaRoute: MarcarTeoricaRoute,
   MarcarIndexRoute: MarcarIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
