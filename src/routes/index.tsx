@@ -22,7 +22,7 @@ function Home() {
       <SiteNav />
 
       {/* Hero */}
-      <section className="relative min-h-[100dvh] flex flex-col justify-end pt-32 pb-16 md:pb-24 px-6 overflow-hidden">
+      <section className="relative flex min-h-[620px] flex-col justify-center px-6 pb-14 pt-28 sm:min-h-[640px] md:min-h-[720px] md:justify-end md:pb-20 lg:min-h-[calc(100dvh-1px)] lg:pb-24 overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <img src={heroImg} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
