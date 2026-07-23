@@ -97,8 +97,8 @@ function CancelarPage() {
               })}
             </div>
           )}
-          {alunoId && aulas && (
-            <button onClick={() => { setAulas(null); setAlunoId(null); }} className="mt-6 text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground">
+          {aulas && (
+            <button onClick={() => setAulas(null)} className="mt-6 text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground">
               ← Nova pesquisa
             </button>
           )}
