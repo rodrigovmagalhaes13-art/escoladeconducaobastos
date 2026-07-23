@@ -6,9 +6,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Escola de Condução Bastos — Porto" },
-      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
+      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1/A2, B e C/CE. Marque a sua aula online." },
       { property: "og:title", content: "Escola de Condução Bastos — Porto" },
-      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
+      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1/A2, B e C/CE. Marque a sua aula online." },
+
       { property: "og:type", content: "website" },
     ],
   }),
@@ -76,12 +77,11 @@ function Home() {
             <h2 className="text-5xl font-extrabold tracking-tighter">Categorias</h2>
             <span className="font-mono text-xs text-muted-foreground">[ CARTAS DISPONÍVEIS ]</span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border">
             {[
+              { code: "A1/A2", title: "Motociclos Ligeiros", desc: "Motociclos ligeiros e de média cilindrada.", idade: "16" },
               { code: "B", title: "Ligeiros", desc: "Automóveis ligeiros até 3500 kg. A carta padrão.", idade: "18" },
-              { code: "A", title: "Motociclos", desc: "Motociclos de qualquer cilindrada. Liberdade total.", idade: "24" },
-              { code: "A1/A2", title: "Motos Ligeiras", desc: "Motociclos ligeiros e de média cilindrada.", idade: "16" },
-              { code: "C/D", title: "Pesados", desc: "Mercadorias e passageiros para uso profissional.", idade: "21" },
+              { code: "C/CE", title: "Pesados de Mercadorias", desc: "Pesados de mercadorias e conjuntos articulados.", idade: "21" },
             ].map((c, i) => (
               <div key={c.code} className="bg-background p-10 hover:bg-secondary transition-colors group">
                 <span className="font-mono text-primary text-sm">{String(i + 1).padStart(2, "0")}</span>
@@ -94,6 +94,7 @@ function Home() {
               </div>
             ))}
           </div>
+
         </div>
       </section>
 
