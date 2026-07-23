@@ -85,7 +85,7 @@ function CancelarPage() {
                     <div>
                       <div className="font-bold capitalize">{a.tipo === "teorica" ? "Teórica" : "Prática"} · {a.data} · {a.hora.slice(0,5)}</div>
                       <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
-                        {a.estado}{a.instrutor?.nome ? ` · ${a.instrutor.nome}` : ""}
+                        {a.estado}{a.instrutor_nome ? ` · ${a.instrutor_nome}` : ""}
                       </div>
                     </div>
                     <button onClick={() => cancelar(a)} disabled={!permite}
