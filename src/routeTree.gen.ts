@@ -9,38 +9,145 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as MarcarRouteImport } from './routes/marcar'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MarcarTeoricaRouteImport } from './routes/marcar.teorica'
+import { Route as MarcarPraticaRouteImport } from './routes/marcar.pratica'
+import { Route as AuthenticatedInstrutorRouteImport } from './routes/_authenticated.instrutor'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 
+const MarcarRoute = MarcarRouteImport.update({
+  id: '/marcar',
+  path: '/marcar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarcarTeoricaRoute = MarcarTeoricaRouteImport.update({
+  id: '/teorica',
+  path: '/teorica',
+  getParentRoute: () => MarcarRoute,
+} as any)
+const MarcarPraticaRoute = MarcarPraticaRouteImport.update({
+  id: '/pratica',
+  path: '/pratica',
+  getParentRoute: () => MarcarRoute,
+} as any)
+const AuthenticatedInstrutorRoute = AuthenticatedInstrutorRouteImport.update({
+  id: '/instrutor',
+  path: '/instrutor',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/marcar': typeof MarcarRouteWithChildren
+  '/admin': typeof AuthenticatedAdminRoute
+  '/instrutor': typeof AuthenticatedInstrutorRoute
+  '/marcar/pratica': typeof MarcarPraticaRoute
+  '/marcar/teorica': typeof MarcarTeoricaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/marcar': typeof MarcarRouteWithChildren
+  '/admin': typeof AuthenticatedAdminRoute
+  '/instrutor': typeof AuthenticatedInstrutorRoute
+  '/marcar/pratica': typeof MarcarPraticaRoute
+  '/marcar/teorica': typeof MarcarTeoricaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/marcar': typeof MarcarRouteWithChildren
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/instrutor': typeof AuthenticatedInstrutorRoute
+  '/marcar/pratica': typeof MarcarPraticaRoute
+  '/marcar/teorica': typeof MarcarTeoricaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/marcar'
+    | '/admin'
+    | '/instrutor'
+    | '/marcar/pratica'
+    | '/marcar/teorica'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/marcar'
+    | '/admin'
+    | '/instrutor'
+    | '/marcar/pratica'
+    | '/marcar/teorica'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/marcar'
+    | '/_authenticated/admin'
+    | '/_authenticated/instrutor'
+    | '/marcar/pratica'
+    | '/marcar/teorica'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  MarcarRoute: typeof MarcarRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/marcar': {
+      id: '/marcar'
+      path: '/marcar'
+      fullPath: '/marcar'
+      preLoaderRoute: typeof MarcarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +155,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/marcar/teorica': {
+      id: '/marcar/teorica'
+      path: '/teorica'
+      fullPath: '/marcar/teorica'
+      preLoaderRoute: typeof MarcarTeoricaRouteImport
+      parentRoute: typeof MarcarRoute
+    }
+    '/marcar/pratica': {
+      id: '/marcar/pratica'
+      path: '/pratica'
+      fullPath: '/marcar/pratica'
+      preLoaderRoute: typeof MarcarPraticaRouteImport
+      parentRoute: typeof MarcarRoute
+    }
+    '/_authenticated/instrutor': {
+      id: '/_authenticated/instrutor'
+      path: '/instrutor'
+      fullPath: '/instrutor'
+      preLoaderRoute: typeof AuthenticatedInstrutorRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedInstrutorRoute: typeof AuthenticatedInstrutorRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedInstrutorRoute: AuthenticatedInstrutorRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
+interface MarcarRouteChildren {
+  MarcarPraticaRoute: typeof MarcarPraticaRoute
+  MarcarTeoricaRoute: typeof MarcarTeoricaRoute
+}
+
+const MarcarRouteChildren: MarcarRouteChildren = {
+  MarcarPraticaRoute: MarcarPraticaRoute,
+  MarcarTeoricaRoute: MarcarTeoricaRoute,
+}
+
+const MarcarRouteWithChildren =
+  MarcarRoute._addFileChildren(MarcarRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  AuthRoute: AuthRoute,
+  MarcarRoute: MarcarRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

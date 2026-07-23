@@ -39,19 +39,14 @@ function Dashboard() {
   const [stats, setStats] = useState<Record<string, number>>({});
   useEffect(() => {
     (async () => {
-      const q = async (sel: string, filters?: (b: any) => any) => {
-        let b: any = supabase.from(sel).select("*", { count: "exact", head: true });
-        if (filters) b = filters(b);
-        const { count } = await b;
-        return count ?? 0;
-      };
+      const countAll = async (t: "alunos" | "instrutores") =>
+        (await supabase.from(t).select("*", { count: "exact", head: true })).count ?? 0;
+      const countAulas = async (col: "tipo" | "estado", val: string) =>
+        (await supabase.from("aulas").select("*", { count: "exact", head: true }).eq(col as any, val as any)).count ?? 0;
       const [alunos, instrutores, teor, prat, pend, aceites, rec] = await Promise.all([
-        q("alunos"), q("instrutores"),
-        q("aulas", (b) => b.eq("tipo", "teorica")),
-        q("aulas", (b) => b.eq("tipo", "pratica")),
-        q("aulas", (b) => b.eq("estado", "pendente")),
-        q("aulas", (b) => b.eq("estado", "aceite")),
-        q("aulas", (b) => b.eq("estado", "recusada")),
+        countAll("alunos"), countAll("instrutores"),
+        countAulas("tipo", "teorica"), countAulas("tipo", "pratica"),
+        countAulas("estado", "pendente"), countAulas("estado", "aceite"), countAulas("estado", "recusada"),
       ]);
       setStats({ alunos, instrutores, teor, prat, pend, aceites, rec });
     })();
