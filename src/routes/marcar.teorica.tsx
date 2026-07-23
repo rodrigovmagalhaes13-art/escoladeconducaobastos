@@ -27,15 +27,11 @@ function MarcarTeorica() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase
-        .from("aulas")
-        .select("data, hora, estado")
-        .eq("tipo", "teorica")
-        .in("estado", ["pendente", "aceite", "concluida"]);
+      const { data } = await supabase.rpc("contar_teorica");
       const map: Record<string, number> = {};
-      (data ?? []).forEach((a) => {
+      (data ?? []).forEach((a: { data: string; hora: string; ocupacao: number }) => {
         const k = `${a.data}_${a.hora.slice(0, 5)}`;
-        map[k] = (map[k] ?? 0) + 1;
+        map[k] = Number(a.ocupacao);
       });
       setOcupacoes(map);
     })();
@@ -54,20 +50,12 @@ function MarcarTeorica() {
   async function confirmar() {
     if (!aluno || !selecionado) return;
     setLoading(true);
-    // Duplicado?
-    const { data: dup } = await supabase.from("aulas")
-      .select("id").eq("aluno_id", aluno.id).eq("tipo", "teorica")
-      .eq("data", toISODate(selecionado.date)).eq("hora", selecionado.rule.start);
-    if (dup && dup.length > 0) {
-      setLoading(false); toast.error("Já tem esta aula marcada."); return;
-    }
-    const { error } = await supabase.from("aulas").insert({
-      aluno_id: aluno.id, tipo: "teorica",
-      data: toISODate(selecionado.date), hora: selecionado.rule.start,
-      estado: "aceite",
+    const { error } = await supabase.rpc("criar_aula_teorica", {
+      _aluno_id: aluno.id, _nif: aluno.nif,
+      _data: toISODate(selecionado.date), _hora: selecionado.rule.start,
     });
     setLoading(false);
-    if (error) { toast.error("Erro ao marcar. Tente novamente."); return; }
+    if (error) { toast.error(error.message || "Erro ao marcar. Tente novamente."); return; }
     toast.success("A sua aula teórica foi marcada com sucesso.");
     sessionStorage.removeItem("aluno");
     navigate({ to: "/" });

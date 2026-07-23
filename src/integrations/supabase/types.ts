@@ -186,12 +186,71 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cancelar_aula_publica: {
+        Args: { _aula_id: string; _nif: string; _nome: string }
+        Returns: undefined
+      }
+      contar_teorica: {
+        Args: never
+        Returns: {
+          data: string
+          hora: string
+          ocupacao: number
+        }[]
+      }
+      criar_aula_pratica: {
+        Args: {
+          _aluno_id: string
+          _data: string
+          _hora: string
+          _instrutor_id: string
+          _nif: string
+        }
+        Returns: string
+      }
+      criar_aula_teorica: {
+        Args: { _aluno_id: string; _data: string; _hora: string; _nif: string }
+        Returns: string
+      }
+      find_or_create_aluno: {
+        Args: { _nif: string; _nome: string }
+        Returns: {
+          categoria: string
+          id: string
+          nif: string
+          nome_completo: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      horas_ocupadas_pratica: {
+        Args: { _data: string; _instrutor_id: string }
+        Returns: {
+          hora: string
+        }[]
+      }
+      listar_aulas_aluno: {
+        Args: { _nif: string; _nome: string }
+        Returns: {
+          data: string
+          estado: Database["public"]["Enums"]["aula_estado"]
+          hora: string
+          id: string
+          instrutor_nome: string
+          tipo: Database["public"]["Enums"]["aula_tipo"]
+        }[]
+      }
+      listar_instrutores_publico: {
+        Args: never
+        Returns: {
+          id: string
+          nome: string
+        }[]
       }
     }
     Enums: {

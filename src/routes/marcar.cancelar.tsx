@@ -12,7 +12,7 @@ export const Route = createFileRoute("/marcar/cancelar")({
 
 type Aula = {
   id: string; tipo: string; data: string; hora: string; estado: string;
-  instrutor: { nome: string } | null;
+  instrutor_nome: string | null;
 };
 
 function CancelarPage() {
@@ -20,31 +20,26 @@ function CancelarPage() {
   const [nif, setNif] = useState("");
   const [loading, setLoading] = useState(false);
   const [aulas, setAulas] = useState<Aula[] | null>(null);
-  const [alunoId, setAlunoId] = useState<string | null>(null);
 
   async function procurar() {
     if (!nome.trim() || !/^\d{9}$/.test(nif.trim())) { toast.error("Preencha nome e NIF (9 dígitos)."); return; }
     setLoading(true);
-    const { data: aluno } = await supabase.from("alunos")
-      .select("id").eq("nif", nif.trim()).ilike("nome_completo", nome.trim()).maybeSingle();
-    if (!aluno) { setLoading(false); toast.error("Não encontrámos marcações com esses dados."); return; }
-    setAlunoId(aluno.id);
-    const hoje = new Date().toISOString().slice(0, 10);
-    const { data } = await supabase.from("aulas")
-      .select("id, tipo, data, hora, estado, instrutor:instrutores(nome)")
-      .eq("aluno_id", aluno.id)
-      .in("estado", ["pendente", "aceite"])
-      .gte("data", hoje)
-      .order("data").order("hora");
-    setAulas((data ?? []) as unknown as Aula[]);
+    const { data, error } = await supabase.rpc("listar_aulas_aluno", {
+      _nome: nome.trim(), _nif: nif.trim(),
+    });
     setLoading(false);
+    if (error) { toast.error("Erro ao consultar."); return; }
+    if (!data || data.length === 0) { toast.error("Não encontrámos marcações com esses dados."); return; }
+    setAulas(data as Aula[]);
   }
 
   async function cancelar(a: Aula) {
     if (!podeCancelar(a.data, a.hora)) { toast.error("Cancelamento só é permitido até 24h antes."); return; }
     if (!confirm("Confirmar cancelamento desta aula?")) return;
-    const { error } = await supabase.from("aulas").update({ estado: "cancelada" }).eq("id", a.id);
-    if (error) { toast.error("Erro ao cancelar."); return; }
+    const { error } = await supabase.rpc("cancelar_aula_publica", {
+      _aula_id: a.id, _nome: nome.trim(), _nif: nif.trim(),
+    });
+    if (error) { toast.error(error.message || "Erro ao cancelar."); return; }
     toast.success("Marcação cancelada.");
     setAulas((prev) => prev?.filter((x) => x.id !== a.id) ?? null);
   }
@@ -90,7 +85,7 @@ function CancelarPage() {
                     <div>
                       <div className="font-bold capitalize">{a.tipo === "teorica" ? "Teórica" : "Prática"} · {a.data} · {a.hora.slice(0,5)}</div>
                       <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mt-1">
-                        {a.estado}{a.instrutor?.nome ? ` · ${a.instrutor.nome}` : ""}
+                        {a.estado}{a.instrutor_nome ? ` · ${a.instrutor_nome}` : ""}
                       </div>
                     </div>
                     <button onClick={() => cancelar(a)} disabled={!permite}
@@ -102,8 +97,8 @@ function CancelarPage() {
               })}
             </div>
           )}
-          {alunoId && aulas && (
-            <button onClick={() => { setAulas(null); setAlunoId(null); }} className="mt-6 text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground">
+          {aulas && (
+            <button onClick={() => setAulas(null)} className="mt-6 text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground">
               ← Nova pesquisa
             </button>
           )}
