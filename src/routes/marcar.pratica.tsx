@@ -117,27 +117,29 @@ function MarcarPratica() {
             </Field>
 
             <Field label="Hora">
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                {PRATICA_HORAS.map((h) => {
-                  const isDisp = horaDisponivel(h);
-                  const disabled = !instrutorId || !data || ocupadas.has(h) || !isDisp;
-                  return (
-                    <button key={h} type="button" disabled={disabled}
-                      onClick={() => {
-                        if (!isDisp) {
-                          toast.error("Só pode marcar aulas com pelo menos 48 horas de antecedência.");
-                          return;
-                        }
-                        setHora(h);
-                      }}
-                      className={`py-3 border font-mono text-sm transition-all ${
-                        hora === h ? "border-primary bg-primary/5" :
-                        disabled ? "border-border text-muted-foreground line-through cursor-not-allowed" :
-                        "border-border hover:border-foreground/30"
-                      }`}>{h}</button>
-                  );
-                })}
-              </div>
+              {(!instrutorId || !data) ? (
+                <p className="text-sm text-muted-foreground font-mono">
+                  {!instrutorId ? "Selecione primeiro um instrutor." : "Selecione uma data."}
+                </p>
+              ) : (
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                  {PRATICA_HORAS.map((h) => {
+                    const isDisp = horaDisponivel(h);
+                    const isOcupada = ocupadas.has(h);
+                    const disabled = isOcupada || !isDisp;
+                    return (
+                      <button key={h} type="button" disabled={disabled}
+                        onClick={() => setHora(h)}
+                        title={isOcupada ? "Horário ocupado" : !isDisp ? "Menos de 48h de antecedência" : ""}
+                        className={`py-3 border font-mono text-sm transition-all ${
+                          hora === h ? "border-primary bg-primary/5" :
+                          disabled ? "border-border text-muted-foreground line-through cursor-not-allowed" :
+                          "border-border hover:border-foreground/30"
+                        }`}>{h}</button>
+                    );
+                  })}
+                </div>
+              )}
             </Field>
 
             <label className="flex items-start gap-3 p-4 border border-border bg-secondary text-sm cursor-pointer">
