@@ -50,11 +50,11 @@ function InstrutorArea() {
       <p className="text-muted-foreground text-sm mb-8">Pedidos e aulas práticas atribuídas a si.</p>
 
       <div className="flex gap-2 mb-6">
-        {(["pendente", "aceite", "todos"] as const).map((f) => (
+        {(["pendente", "aceite", "recusada", "todos"] as const).map((f) => (
           <button key={f} onClick={() => setFilter(f)}
             className={`px-4 py-2 text-xs font-bold uppercase tracking-widest border ${
               filter === f ? "bg-foreground text-background border-foreground" : "border-border hover:bg-secondary"
-            }`}>{f === "todos" ? "Todos" : f}</button>
+            }`}>{f === "todos" ? "Todas" : f === "pendente" ? "Por aceitar" : f === "aceite" ? "Aceites" : "Recusadas"}</button>
         ))}
       </div>
 
