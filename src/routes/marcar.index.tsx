@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/marcar")({
+export const Route = createFileRoute("/marcar/")({
   head: () => ({
     meta: [
       { title: "Marcar Aula — Escola de Condução Bastos" },
