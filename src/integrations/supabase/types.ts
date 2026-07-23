@@ -14,16 +14,196 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      alunos: {
+        Row: {
+          categoria: string
+          created_at: string
+          data_inscricao: string
+          email: string | null
+          estado: Database["public"]["Enums"]["pessoa_estado"]
+          id: string
+          instrutor_id: string | null
+          morada: string | null
+          nif: string
+          nome_completo: string
+          numero_processo: string | null
+          observacoes: string | null
+          telefone: string | null
+          updated_at: string
+        }
+        Insert: {
+          categoria?: string
+          created_at?: string
+          data_inscricao?: string
+          email?: string | null
+          estado?: Database["public"]["Enums"]["pessoa_estado"]
+          id?: string
+          instrutor_id?: string | null
+          morada?: string | null
+          nif: string
+          nome_completo: string
+          numero_processo?: string | null
+          observacoes?: string | null
+          telefone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          categoria?: string
+          created_at?: string
+          data_inscricao?: string
+          email?: string | null
+          estado?: Database["public"]["Enums"]["pessoa_estado"]
+          id?: string
+          instrutor_id?: string | null
+          morada?: string | null
+          nif?: string
+          nome_completo?: string
+          numero_processo?: string | null
+          observacoes?: string | null
+          telefone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "alunos_instrutor_id_fkey"
+            columns: ["instrutor_id"]
+            isOneToOne: false
+            referencedRelation: "instrutores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      aulas: {
+        Row: {
+          aluno_id: string
+          created_at: string
+          data: string
+          estado: Database["public"]["Enums"]["aula_estado"]
+          hora: string
+          id: string
+          instrutor_id: string | null
+          observacoes: string | null
+          tipo: Database["public"]["Enums"]["aula_tipo"]
+          updated_at: string
+        }
+        Insert: {
+          aluno_id: string
+          created_at?: string
+          data: string
+          estado?: Database["public"]["Enums"]["aula_estado"]
+          hora: string
+          id?: string
+          instrutor_id?: string | null
+          observacoes?: string | null
+          tipo: Database["public"]["Enums"]["aula_tipo"]
+          updated_at?: string
+        }
+        Update: {
+          aluno_id?: string
+          created_at?: string
+          data?: string
+          estado?: Database["public"]["Enums"]["aula_estado"]
+          hora?: string
+          id?: string
+          instrutor_id?: string | null
+          observacoes?: string | null
+          tipo?: Database["public"]["Enums"]["aula_tipo"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "aulas_aluno_id_fkey"
+            columns: ["aluno_id"]
+            isOneToOne: false
+            referencedRelation: "alunos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "aulas_instrutor_id_fkey"
+            columns: ["instrutor_id"]
+            isOneToOne: false
+            referencedRelation: "instrutores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      instrutores: {
+        Row: {
+          created_at: string
+          email: string | null
+          estado: Database["public"]["Enums"]["pessoa_estado"]
+          id: string
+          nome: string
+          telefone: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          estado?: Database["public"]["Enums"]["pessoa_estado"]
+          id?: string
+          nome: string
+          telefone?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          estado?: Database["public"]["Enums"]["pessoa_estado"]
+          id?: string
+          nome?: string
+          telefone?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "instrutor"
+      aula_estado:
+        | "pendente"
+        | "aceite"
+        | "recusada"
+        | "concluida"
+        | "cancelada"
+      aula_tipo: "teorica" | "pratica"
+      pessoa_estado: "ativo" | "inativo"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +330,11 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "instrutor"],
+      aula_estado: ["pendente", "aceite", "recusada", "concluida", "cancelada"],
+      aula_tipo: ["teorica", "pratica"],
+      pessoa_estado: ["ativo", "inativo"],
+    },
   },
 } as const
