@@ -175,7 +175,7 @@ function AlunoForm({ aluno, instrutores, onClose, onSaved }: { aluno: Aluno | nu
             <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Categoria</label>
             <select value={f.categoria ?? "B"} onChange={(e) => setF({ ...f, categoria: e.target.value })}
               className="w-full border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary">
-              {["A1/A2", "B", "C/CE"].map((c) => <option key={c} value={c}>{c}</option>)}
+              {["A1", "A2", "B", "C", "CE"].map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
 
