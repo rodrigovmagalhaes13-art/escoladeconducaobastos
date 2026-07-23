@@ -16,7 +16,7 @@ type Aula = {
 function InstrutorArea() {
   const [instrutorId, setInstrutorId] = useState<string | null>(null);
   const [aulas, setAulas] = useState<Aula[]>([]);
-  const [filter, setFilter] = useState<"pendente" | "aceite" | "todos">("pendente");
+  const [filter, setFilter] = useState<"pendente" | "aceite" | "recusada" | "todos">("pendente");
   const [loading, setLoading] = useState(true);
 
   const carregar = useCallback(async () => {
