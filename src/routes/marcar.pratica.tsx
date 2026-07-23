@@ -34,19 +34,18 @@ function MarcarPratica() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase.from("instrutores").select("id, nome").eq("estado", "ativo").order("nome");
-      setInstrutores(data ?? []);
+      const { data } = await supabase.rpc("listar_instrutores_publico");
+      setInstrutores((data ?? []) as Instrutor[]);
     })();
   }, []);
 
   useEffect(() => {
     if (!instrutorId || !data) { setOcupadas(new Set()); return; }
     (async () => {
-      const { data: aulas } = await supabase.from("aulas")
-        .select("hora")
-        .eq("tipo", "pratica").eq("instrutor_id", instrutorId).eq("data", data)
-        .in("estado", ["pendente", "aceite"]);
-      setOcupadas(new Set((aulas ?? []).map((a) => a.hora.slice(0, 5))));
+      const { data: horas } = await supabase.rpc("horas_ocupadas_pratica", {
+        _instrutor_id: instrutorId, _data: data,
+      });
+      setOcupadas(new Set((horas ?? []).map((h: { hora: string }) => h.hora.slice(0, 5))));
     })();
   }, [instrutorId, data]);
 
