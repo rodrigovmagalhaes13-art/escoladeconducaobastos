@@ -6,9 +6,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Escola de Condução Bastos — Porto" },
-      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
+      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1/A2, B e C/CE. Marque a sua aula online." },
       { property: "og:title", content: "Escola de Condução Bastos — Porto" },
-      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
+      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1/A2, B e C/CE. Marque a sua aula online." },
+
       { property: "og:type", content: "website" },
     ],
   }),
