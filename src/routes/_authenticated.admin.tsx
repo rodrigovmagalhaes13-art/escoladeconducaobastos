@@ -163,7 +163,7 @@ function AlunoForm({ aluno, instrutores, onClose, onSaved }: { aluno: Aluno | nu
         <div className="space-y-3">
           {[
             ["nome_completo", "Nome Completo"], ["nif", "NIF"], ["telefone", "Telefone"], ["email", "Email"],
-            ["morada", "Morada"], ["categoria", "Categoria"], ["numero_processo", "N.º Processo"], ["observacoes", "Observações"],
+            ["morada", "Morada"], ["numero_processo", "N.º Processo"], ["observacoes", "Observações"],
           ].map(([k, l]) => (
             <div key={k}>
               <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">{l}</label>
@@ -171,6 +171,14 @@ function AlunoForm({ aluno, instrutores, onClose, onSaved }: { aluno: Aluno | nu
                 className="w-full border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary" />
             </div>
           ))}
+          <div>
+            <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Categoria</label>
+            <select value={f.categoria ?? "B"} onChange={(e) => setF({ ...f, categoria: e.target.value })}
+              className="w-full border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary">
+              {["A1/A2", "B", "C/CE"].map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </div>
+
           <div>
             <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Instrutor atribuído</label>
             <select value={f.instrutor_id ?? ""} onChange={(e) => setF({ ...f, instrutor_id: e.target.value || null })}
