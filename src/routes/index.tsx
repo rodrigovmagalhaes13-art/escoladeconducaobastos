@@ -121,19 +121,19 @@ function Home() {
             </div>
             <div>
               <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Localização</h4>
-              <p className="text-xl font-bold">Rua de Passos Manuel, 124</p>
-              <p className="text-muted-foreground">4000-382 Porto, Portugal</p>
+              <p className="text-xl font-bold">Av. de Fernão de Magalhães, 15</p>
+              <p className="text-muted-foreground">4300-190 Porto, Portugal</p>
             </div>
             <div>
               <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Contacto Directo</h4>
-              <p className="text-3xl font-extrabold tracking-tighter">+351 220 944 120</p>
-              <p className="text-muted-foreground mt-1">geral@escolabastos.pt</p>
+              <p className="text-3xl font-extrabold tracking-tighter">+351 916 898 946</p>
+              <p className="text-muted-foreground mt-1">ecbastos@gmail.com</p>
             </div>
           </div>
           <div className="h-[600px] w-full border border-border overflow-hidden">
             <iframe
               title="Mapa Escola de Condução Bastos"
-              src="https://maps.google.com/maps?q=Rua+de+Passos+Manuel+124+Porto&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Av.+de+Fern%C3%A3o+de+Magalh%C3%A3es+15+4300-190+Porto&t=&z=16&ie=UTF8&iwloc=&output=embed"
               className="w-full h-full grayscale"
               loading="lazy"
             />
