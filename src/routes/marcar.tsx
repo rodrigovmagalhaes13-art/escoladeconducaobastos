@@ -100,7 +100,7 @@ function MarcarIndex() {
               {loading ? "A verificar..." : "Continuar"}
             </button>
             <p className="text-xs text-muted-foreground text-center">
-              Ainda não é aluno? Contacte a secretaria: <span className="font-bold">+351 220 944 120</span>
+              Já tem uma marcação? <Link to="/marcar/cancelar" className="text-primary underline">Cancelar aqui</Link> (até 24h antes).
             </p>
           </div>
         </div>
