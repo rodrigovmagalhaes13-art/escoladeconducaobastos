@@ -1,24 +1,147 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteNav, SiteFooter } from "@/components/site-nav";
+import heroImg from "@/assets/hero.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Escola de Condução Bastos — Porto" },
+      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
+      { property: "og:title", content: "Escola de Condução Bastos — Porto" },
+      { property: "og:description", content: "Formação de condutores no coração do Porto. Marque a sua aula online." },
+      { property: "og:type", content: "website" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="bg-background text-foreground">
+      <SiteNav />
+
+      {/* Hero */}
+      <section className="relative h-screen flex flex-col justify-end pb-24 px-6 overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <img src={heroImg} alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/20" />
+        </div>
+        <div className="max-w-7xl mx-auto w-full animate-fade-up">
+          <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Porto · Desde 1985</span>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter mb-8 text-balance leading-[0.9]">
+            Escola de<br />Condução<br />Bastos.
+          </h1>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/marcar" className="px-10 py-5 bg-primary text-primary-foreground font-bold uppercase tracking-widest text-sm hover:brightness-110 transition-all">
+              Marcar Aula
+            </Link>
+            <Link to="/auth" className="px-10 py-5 bg-foreground text-background font-bold uppercase tracking-widest text-sm hover:opacity-90 transition-all">
+              Área da Escola
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* História */}
+      <section id="sobre" className="py-32 px-6 bg-foreground text-background">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+          <div>
+            <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-6">Legado & Rigor</span>
+            <h2 className="text-5xl font-extrabold tracking-tighter mb-8">Quatro décadas a guiar o Porto.</h2>
+            <div className="space-y-6 text-lg text-background/70 font-light leading-relaxed">
+              <p>Fundada no Porto, a Escola de Condução Bastos nasceu da premissa de que conduzir não é apenas uma licença — é uma responsabilidade técnica elevada ao estatuto de arte.</p>
+              <p>Hoje somos referência em Portugal pela frota moderna e por uma equipa de instrutores dedicada à performance e à segurança máxima dos nossos alunos.</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-px bg-background/10">
+            {[
+              ["40+", "Anos de experiência"],
+              ["4", "Instrutores certificados"],
+              ["96%", "Taxa de aprovação"],
+              ["12k+", "Cartas emitidas"],
+            ].map(([v, l]) => (
+              <div key={l} className="bg-foreground p-10">
+                <div className="text-5xl font-extrabold tracking-tighter">{v}</div>
+                <div className="mt-3 font-mono text-[10px] uppercase tracking-widest text-background/60">{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Categorias */}
+      <section id="categorias" className="py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex justify-between items-end mb-16">
+            <h2 className="text-5xl font-extrabold tracking-tighter">Categorias</h2>
+            <span className="font-mono text-xs text-muted-foreground">[ CARTAS DISPONÍVEIS ]</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+            {[
+              { code: "B", title: "Ligeiros", desc: "Automóveis ligeiros até 3500 kg. A carta padrão.", idade: "18" },
+              { code: "A", title: "Motociclos", desc: "Motociclos de qualquer cilindrada. Liberdade total.", idade: "24" },
+              { code: "A1/A2", title: "Motos Ligeiras", desc: "Motociclos ligeiros e de média cilindrada.", idade: "16" },
+              { code: "C/D", title: "Pesados", desc: "Mercadorias e passageiros para uso profissional.", idade: "21" },
+            ].map((c, i) => (
+              <div key={c.code} className="bg-background p-10 hover:bg-secondary transition-colors group">
+                <span className="font-mono text-primary text-sm">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-4xl font-extrabold mt-4 mb-2 tracking-tighter">Cat. {c.code}</h3>
+                <p className="text-sm font-medium mb-3 text-muted-foreground">{c.title}</p>
+                <p className="text-sm text-muted-foreground mb-6">{c.desc}</p>
+                <div className="pt-4 border-t border-border font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Idade Mín. {c.idade}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contactos + Mapa */}
+      <section id="contactos" className="py-32 px-6 bg-secondary border-t border-border">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16">
+          <div className="space-y-12">
+            <div>
+              <h2 className="text-5xl font-extrabold tracking-tighter mb-4">Visite-nos.</h2>
+              <p className="text-muted-foreground text-lg">No coração do Porto.</p>
+            </div>
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Horário de Funcionamento</h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between border-b border-border pb-2">
+                  <span>Segunda — Sexta</span><span className="font-bold font-mono">09:00 — 20:00</span>
+                </div>
+                <div className="flex justify-between border-b border-border pb-2">
+                  <span>Sábado</span><span className="font-bold font-mono">09:00 — 13:00</span>
+                </div>
+                <div className="flex justify-between border-b border-border pb-2 text-muted-foreground">
+                  <span>Domingo</span><span className="font-mono uppercase text-[10px] tracking-widest">Encerrado</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Localização</h4>
+              <p className="text-xl font-bold">Rua de Passos Manuel, 124</p>
+              <p className="text-muted-foreground">4000-382 Porto, Portugal</p>
+            </div>
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Contacto Directo</h4>
+              <p className="text-3xl font-extrabold tracking-tighter">+351 220 944 120</p>
+              <p className="text-muted-foreground mt-1">geral@escolabastos.pt</p>
+            </div>
+          </div>
+          <div className="h-[600px] w-full border border-border overflow-hidden">
+            <iframe
+              title="Mapa Escola de Condução Bastos"
+              src="https://maps.google.com/maps?q=Rua+de+Passos+Manuel+124+Porto&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              className="w-full h-full grayscale"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
     </div>
   );
 }
