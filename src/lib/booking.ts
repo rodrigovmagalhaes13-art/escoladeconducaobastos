@@ -23,17 +23,16 @@ export const PRATICA_HORAS = [
   "09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00", "18:00",
 ];
 
-// Retorna as próximas N datas com sessão teórica disponível
+// Retorna as próximas N datas com sessão teórica disponível (mín. 48h de antecedência)
 export function proximasDatasTeoricas(rule: TeoricaSlotRule, dias = 30): Date[] {
   const now = new Date();
-  const min = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+  const min = new Date(now.getTime() + 48 * 60 * 60 * 1000);
   const out: Date[] = [];
   for (let i = 0; i < dias; i++) {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
     d.setDate(d.getDate() + i);
     if (rule.weekdays.includes(d.getDay())) {
-      // A sessão começa em rule.start desse dia; deve ser >= min
       const [h, m] = rule.start.split(":").map(Number);
       const sessionStart = new Date(d);
       sessionStart.setHours(h, m, 0, 0);
@@ -43,23 +42,30 @@ export function proximasDatasTeoricas(rule: TeoricaSlotRule, dias = 30): Date[] 
   return out;
 }
 
-// Próximas datas úteis (Seg-Sáb) para aulas práticas, respeitando 24h de antecedência
+// Próximas datas úteis (Seg-Sáb) para aulas práticas, respeitando 48h de antecedência
 export function proximasDatasPraticas(dias = 30): Date[] {
   const now = new Date();
-  const min = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+  const min = new Date(now.getTime() + 48 * 60 * 60 * 1000);
   const out: Date[] = [];
   for (let i = 0; i < dias; i++) {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
     d.setDate(d.getDate() + i);
-    if (d.getDay() === 0) continue; // Domingo fechado
-    // Pelo menos uma hora do dia >= min
+    if (d.getDay() === 0) continue;
     const [h, m] = PRATICA_HORAS[PRATICA_HORAS.length - 1].split(":").map(Number);
     const end = new Date(d);
     end.setHours(h, m, 0, 0);
     if (end >= min) out.push(d);
   }
   return out;
+}
+
+// Regra de cancelamento: até 24h antes do início da aula.
+export function podeCancelar(dataISO: string, horaHM: string): boolean {
+  const [h, m] = horaHM.slice(0, 5).split(":").map(Number);
+  const start = new Date(`${dataISO}T00:00:00`);
+  start.setHours(h, m, 0, 0);
+  return start.getTime() - Date.now() >= 24 * 60 * 60 * 1000;
 }
 
 export function formatDatePT(d: Date): string {
