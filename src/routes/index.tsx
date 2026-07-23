@@ -23,11 +23,11 @@ function Home() {
 
       {/* Hero */}
       <section className="relative flex min-h-[620px] flex-col justify-center px-6 pb-14 pt-28 sm:min-h-[640px] md:min-h-[720px] md:justify-end md:pb-20 lg:min-h-[calc(100dvh-1px)] lg:pb-24 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 z-0">
           <img src={heroImg} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
         </div>
-        <div className="max-w-7xl mx-auto w-full animate-fade-up">
+        <div className="relative z-10 max-w-7xl mx-auto w-full animate-fade-up">
           <span className="font-mono text-primary text-xs uppercase tracking-[0.3em] block mb-4 md:mb-6">Porto · Desde 1956</span>
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-extrabold tracking-tighter mb-6 md:mb-8 text-balance leading-[0.9]">
             Escola de<br />Condução<br />Bastos.
