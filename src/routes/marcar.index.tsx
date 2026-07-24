@@ -92,9 +92,15 @@ function MarcarIndex() {
             >
               {loading ? "A verificar..." : "Continuar"}
             </button>
-            <p className="text-xs text-muted-foreground text-center">
-              Já tem uma marcação? <Link to="/marcar/cancelar" className="text-primary underline">Cancelar aqui</Link> (até 24h antes).
-            </p>
+            <div className="pt-4 border-t border-border space-y-3">
+              <Link to="/marcar/minhas"
+                className="block w-full py-4 border-2 border-foreground text-foreground text-center font-bold uppercase tracking-widest text-sm hover:bg-foreground hover:text-white transition-all">
+                Ver as minhas aulas
+              </Link>
+              <p className="text-xs text-muted-foreground text-center">
+                Já tem uma marcação? <Link to="/marcar/cancelar" className="text-primary underline">Cancelar aqui</Link> (até 24h antes).
+              </p>
+            </div>
           </div>
         </div>
       </section>
