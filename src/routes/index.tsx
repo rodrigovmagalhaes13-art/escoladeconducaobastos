@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
-import heroAsset from "@/assets/hero-bastos-rua-v2.png.asset.json";
-const heroImg = heroAsset.url;
+import heroImg from "@/assets/hero-bastos-bright.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,9 +58,9 @@ function Home() {
           </div>
           <div className="grid grid-cols-2 gap-px bg-background/10">
             {[
-              ["70", "Anos de experiência"],
-              ["", ""],
-              ["", ""],
+              ["70+", "Anos de experiência"],
+              ["4", "Instrutores certificados"],
+              ["96%", "Taxa de aprovação"],
               ["12k+", "Cartas emitidas"],
             ].map(([v, l]) => (
               <div key={l} className="bg-foreground p-10">
@@ -86,7 +85,7 @@ function Home() {
               { code: "A2", title: "Motociclos Médios", desc: "A categoria A2 pode ser obtida a partir dos 18 anos de idade. Permite conduzir motociclos com uma potência máxima até 35 kW (47 cv) e uma relação peso/potência que não ultrapasse 0,2 kW/kg. O veículo não pode ser derivado de uma versão com mais do dobro da sua potência. Esta categoria representa o passo intermédio perfeito para quem quer evoluir para motociclos de média cilindrada antes de ter acesso às motas mais potentes.", idade: "18" },
               { code: "B", title: "Ligeiros", desc: "A categoria B é a carta de condução mais comum e exige a idade mínima de 18 anos. Habilita a conduzir automóveis ligeiros de passageiros ou de mercadorias com massa máxima autorizada (peso bruto) até 3500 kg, concebidos para transportar no máximo 8 passageiros além do condutor. Também permite acoplar um reboque ligeiro até 750 kg, conduzir quadriciclos e, para quem tem mais de 25 anos, motociclos da categoria A1.", idade: "18" },
               { code: "C", title: "Pesados de Mercadorias", desc: "A categoria C exige a idade mínima de 21 anos. Esta carta habilita a conduzir automóveis pesados de mercadorias com peso bruto superior a 3500 kg, sem limite máximo de peso. O condutor pode ainda acoplar ao camião um reboque ligeiro desde que o peso bruto deste não ultrapasse os 750 kg. É a categoria fundamental para quem quer iniciar uma carreira no setor do transporte rodoviário de mercadorias nacional ou internacional.", idade: "21" },
-              { code: "CE", title: "Pesados com Reboque", desc: "A categoria CE destina-se a condutores que já possuem a carta C e exige os mesmos requisitos de idade. Esta habilitação permite conduzir conjuntos de veículos acoplados compostos por um veículo trator da categoria C e um reboque ou semirreboque com peso bruto superior a 750 kg. ", idade: "21" },
+              { code: "CE", title: "Pesados com Reboque", desc: "A categoria CE destina-se a condutores que já possuem a carta C e exige os mesmos requisitos de idade. Esta habilitação permite conduzir conjuntos de veículos acoplados compostos por um veículo trator da categoria C e um reboque ou semirreboque com peso bruto superior a 750 kg. É vulgarmente conhecida como a carta de \"TIR\" ou de \"camiões articulados\" (pesados com o chamado \"atrelado\"), sendo obrigatória para operar os grandes veículos de transporte de longo curso em logística.", idade: "21" },
             ].map((c, i) => (
 
 
@@ -117,14 +116,10 @@ function Home() {
               <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Horário de Funcionamento</h4>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between border-b border-border pb-2">
-                  <span>Segunda — Sexta</span>
-                  <span className="font-bold font-mono text-right whitespace-pre-line">
-                    09:00 — 13:00{"\n"}
-                    14:00 — 19:00
-                  </span>
+                  <span>Segunda — Sexta</span><span className="font-bold font-mono">09:00 — 20:00</span>
                 </div>
-                <div className="flex justify-between border-b border-border pb-2 text-muted-foreground">
-                  <span>Sábado</span><span className="font-mono uppercase text-[10px] tracking-widest">Encerrado</span>
+                <div className="flex justify-between border-b border-border pb-2">
+                  <span>Sábado</span><span className="font-bold font-mono">09:00 — 13:00</span>
                 </div>
                 <div className="flex justify-between border-b border-border pb-2 text-muted-foreground">
                   <span>Domingo</span><span className="font-mono uppercase text-[10px] tracking-widest">Encerrado</span>
@@ -137,11 +132,8 @@ function Home() {
               <p className="text-muted-foreground">4300-190 Porto, Portugal</p>
             </div>
             <div>
-              <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">CONTACTOS DIRECTOS</h4>
-              <p className="text-3xl font-extrabold tracking-tighter">
-                +351 916 898 946<br />
-                +351 225 375 075
-              </p>
+              <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Contacto Directo</h4>
+              <p className="text-3xl font-extrabold tracking-tighter">+351 916 898 946</p>
               <p className="text-muted-foreground mt-1">ecbastos@gmail.com</p>
             </div>
           </div>
