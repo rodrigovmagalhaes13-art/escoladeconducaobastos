@@ -117,10 +117,14 @@ function Home() {
               <h4 className="font-mono text-xs uppercase tracking-widest text-primary mb-4">Horário de Funcionamento</h4>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between border-b border-border pb-2">
-                  <span>Segunda — Sexta</span><span className="font-bold font-mono">09:00 — 20:00</span>
+                  <span>Segunda — Sexta</span>
+                  <span className="font-bold font-mono text-right whitespace-pre-line">
+                    09:00 — 13:00{"\n"}
+                    14:00 — 19:00
+                  </span>
                 </div>
                 <div className="flex justify-between border-b border-border pb-2">
-                  <span>Sábado</span><span className="font-bold font-mono">09:00 — 13:00</span>
+                  <span></span><span className="font-bold font-mono">ENCERRADO</span>
                 </div>
                 <div className="flex justify-between border-b border-border pb-2 text-muted-foreground">
                   <span>Domingo</span><span className="font-mono uppercase text-[10px] tracking-widest">Encerrado</span>
