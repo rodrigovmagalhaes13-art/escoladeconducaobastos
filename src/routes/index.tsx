@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
-import heroAsset from "@/assets/hero-bastos-street.webp.asset.json";
+import heroAsset from "@/assets/hero-bastos-i30.jpg.asset.json";
 const heroImg = heroAsset.url;
 
 export const Route = createFileRoute("/")({
