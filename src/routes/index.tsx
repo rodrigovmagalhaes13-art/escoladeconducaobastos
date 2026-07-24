@@ -123,8 +123,8 @@ function Home() {
                     14:00 — 19:00
                   </span>
                 </div>
-                <div className="flex justify-between border-b border-border pb-2">
-                  <span></span><span className="font-bold font-mono">ENCERRADO</span>
+                <div className="flex justify-between border-b border-border pb-2 text-muted-foreground">
+                  <span>Sábado</span><span className="font-mono uppercase text-[10px] tracking-widest">Encerrado</span>
                 </div>
                 <div className="flex justify-between border-b border-border pb-2 text-muted-foreground">
                   <span>Domingo</span><span className="font-mono uppercase text-[10px] tracking-widest">Encerrado</span>
