@@ -59,9 +59,9 @@ function Home() {
           </div>
           <div className="grid grid-cols-2 gap-px bg-background/10">
             {[
-              ["70+", "Anos de experiência"],
-              ["4", "Instrutores certificados"],
-              ["96%", "Taxa de aprovação"],
+              ["70", "Anos de experiência"],
+              ["", ""],
+              ["", ""],
               ["12k+", "Cartas emitidas"],
             ].map(([v, l]) => (
               <div key={l} className="bg-foreground p-10">
