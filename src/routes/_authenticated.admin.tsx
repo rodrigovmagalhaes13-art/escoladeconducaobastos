@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { CATEGORIAS, formatCategorias, parseCategorias, toggleCategoria } from "@/lib/categorias";
 import { EstadoBadge } from "./_authenticated.instrutor";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -145,10 +146,12 @@ function AlunosTab() {
 function AlunoForm({ aluno, instrutores, onClose, onSaved }: { aluno: Aluno | null; instrutores: Instrutor[]; onClose: () => void; onSaved: () => void }) {
   const [f, setF] = useState<Partial<Aluno>>(aluno ?? { categoria: "B" });
   const [saving, setSaving] = useState(false);
+  const cats = parseCategorias(f.categoria);
   async function save() {
     if (!f.nome_completo || !f.nif) { toast.error("Nome e NIF obrigatórios."); return; }
+    if (cats.length === 0) { toast.error("Escolha pelo menos uma categoria."); return; }
     setSaving(true);
-    const payload = { ...f, instrutor_id: f.instrutor_id || null };
+    const payload = { ...f, categoria: formatCategorias(cats), instrutor_id: f.instrutor_id || null };
     const { error } = aluno
       ? await supabase.from("alunos").update(payload).eq("id", aluno.id)
       : await supabase.from("alunos").insert(payload as any);
@@ -172,11 +175,19 @@ function AlunoForm({ aluno, instrutores, onClose, onSaved }: { aluno: Aluno | nu
             </div>
           ))}
           <div>
-            <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Categoria</label>
-            <select value={f.categoria ?? "B"} onChange={(e) => setF({ ...f, categoria: e.target.value })}
-              className="w-full border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary">
-              {["A1", "A2", "B", "C", "CE"].map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
+            <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">Categorias (pode escolher várias)</label>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Categorias">
+              {CATEGORIAS.map((c) => {
+                const on = cats.includes(c);
+                return (
+                  <label key={c} className={`flex items-center gap-2 border px-3 py-2 text-sm font-mono cursor-pointer ${on ? "border-primary bg-primary text-white" : "border-border bg-background"}`}>
+                    <input type="checkbox" checked={on} className="accent-white"
+                      onChange={() => setF({ ...f, categoria: formatCategorias(toggleCategoria(cats, c)) })} />
+                    {c}
+                  </label>
+                );
+              })}
+            </div>
           </div>
 
           <div>
