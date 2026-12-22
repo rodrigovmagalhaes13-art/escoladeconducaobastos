@@ -1,4 +1,5 @@
 # Tarefas atuais
 
-- [x] Importar os 88 alunos do ficheiro de inscrições.
-- [x] Permitir várias categorias por aluno no painel e corrigir o Rodrigo Pinto Sequeira (B, A2).
+- [x] Usar automaticamente o instrutor atribuído ao aluno nas marcações práticas.
+- [x] Retirar a seleção de instrutor do formulário do aluno e tratar alunos sem instrutor.
+- [x] Verificar a marcação automática e os horários ocupados no navegador.

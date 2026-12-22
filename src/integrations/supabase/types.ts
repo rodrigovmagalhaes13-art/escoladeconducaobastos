@@ -203,13 +203,7 @@ export type Database = {
         }[]
       }
       criar_aula_pratica: {
-        Args: {
-          _aluno_id: string
-          _data: string
-          _hora: string
-          _instrutor_id: string
-          _nif: string
-        }
+        Args: { _aluno_id: string; _data: string; _hora: string; _nif: string }
         Returns: string
       }
       criar_aula_teorica: {
@@ -221,6 +215,8 @@ export type Database = {
         Returns: {
           categoria: string
           id: string
+          instrutor_id: string
+          instrutor_nome: string
           nif: string
           nome_completo: string
         }[]

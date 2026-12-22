@@ -18,6 +18,20 @@ export const TEORICA_RULES: TeoricaSlotRule[] = [
 
 export const TEORICA_CAPACIDADE = 20;
 
+export interface AlunoComInstrutorAtribuido {
+  instrutor_id: string | null;
+  instrutor_nome: string | null;
+}
+
+// O aluno usa sempre o instrutor que a escola lhe atribuiu; nunca escolhe outro na marcação.
+export function getInstrutorAtribuido(aluno: AlunoComInstrutorAtribuido | null) {
+  if (!aluno?.instrutor_id) return null;
+  return {
+    id: aluno.instrutor_id,
+    nome: aluno.instrutor_nome ?? "Instrutor atribuído",
+  };
+}
+
 // Horas disponíveis para aulas práticas (por instrutor, entre 09:00 e 19:00 de segunda a sábado)
 export const PRATICA_HORAS = [
   "09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00", "18:00",

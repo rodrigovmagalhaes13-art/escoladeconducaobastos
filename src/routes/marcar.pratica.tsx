@@ -3,24 +3,36 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteNav, SiteFooter } from "@/components/site-nav";
 import { Calendar } from "@/components/ui/calendar";
-import { PRATICA_HORAS, toISODate, formatDatePT } from "@/lib/booking";
+import { PRATICA_HORAS, toISODate, formatDatePT, getInstrutorAtribuido } from "@/lib/booking";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/marcar/pratica")({
-  head: () => ({ meta: [{ title: "Aula Prática — Bastos" }] }),
+  head: () => ({
+    meta: [
+      { title: "Marcar Aula Prática — Escola de Condução Bastos" },
+      { name: "description", content: "Marque a sua aula prática com o instrutor atribuído pela Escola de Condução Bastos." },
+      { property: "og:title", content: "Marcar Aula Prática — Escola de Condução Bastos" },
+      { property: "og:description", content: "Escolha a data e a hora; o instrutor atribuído pela escola fica automaticamente associado ao pedido." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: MarcarPratica,
 });
 
-type Aluno = { id: string; nome_completo: string; nif: string };
-type Instrutor = { id: string; nome: string };
+type Aluno = {
+  id: string;
+  nome_completo: string;
+  nif: string;
+  instrutor_id: string | null;
+  instrutor_nome: string | null;
+};
 
 const MIN_MS = 48 * 60 * 60 * 1000;
 
 function MarcarPratica() {
   const navigate = useNavigate();
   const [aluno, setAluno] = useState<Aluno | null>(null);
-  const [instrutores, setInstrutores] = useState<Instrutor[]>([]);
-  const [instrutorId, setInstrutorId] = useState<string>("");
   const [data, setData] = useState<Date | undefined>();
   const [hora, setHora] = useState<string>("");
   const [ocupadas, setOcupadas] = useState<Set<string>>(new Set());
@@ -28,19 +40,14 @@ function MarcarPratica() {
   const [loading, setLoading] = useState(false);
 
   const minDate = useMemo(() => new Date(Date.now() + MIN_MS), []);
+  const instrutor = getInstrutorAtribuido(aluno);
+  const instrutorId = instrutor?.id ?? "";
 
   useEffect(() => {
     const raw = sessionStorage.getItem("aluno");
     if (!raw) { navigate({ to: "/marcar" }); return; }
     setAluno(JSON.parse(raw));
   }, [navigate]);
-
-  useEffect(() => {
-    (async () => {
-      const { data } = await supabase.rpc("listar_instrutores_publico");
-      setInstrutores((data ?? []) as Instrutor[]);
-    })();
-  }, []);
 
   useEffect(() => {
     if (!instrutorId || !data) { setOcupadas(new Set()); return; }
@@ -61,7 +68,11 @@ function MarcarPratica() {
   }
 
   async function submeter() {
-    if (!aluno || !instrutorId || !data || !hora) { toast.error("Preencha todos os campos."); return; }
+    if (!aluno || !data || !hora) { toast.error("Preencha todos os campos."); return; }
+    if (!instrutorId) {
+      toast.error("Ainda não tem um instrutor atribuído. Contacte a escola.");
+      return;
+    }
     if (!aceite) { toast.error("Deve aceitar o aviso antes de continuar."); return; }
     if (!horaDisponivel(hora)) {
       toast.error("Só pode marcar aulas com pelo menos 48 horas de antecedência.");
@@ -70,7 +81,7 @@ function MarcarPratica() {
     setLoading(true);
     const { error } = await supabase.rpc("criar_aula_pratica", {
       _aluno_id: aluno.id, _nif: aluno.nif,
-      _instrutor_id: instrutorId, _data: toISODate(data), _hora: hora,
+      _data: toISODate(data), _hora: hora,
     });
     setLoading(false);
     if (error) { toast.error(error.message || "Erro ao enviar pedido."); return; }
@@ -89,12 +100,18 @@ function MarcarPratica() {
           {aluno && <p className="text-muted-foreground mb-10">Aluno: <span className="font-bold text-foreground">{aluno.nome_completo}</span></p>}
 
           <div className="space-y-6">
-            <Field label="Instrutor">
-              <select value={instrutorId} onChange={(e) => { setInstrutorId(e.target.value); setHora(""); }}
-                className="w-full border border-border bg-background px-4 py-3 focus:outline-none focus:border-primary">
-                <option value="">Selecione…</option>
-                {instrutores.map((i) => <option key={i.id} value={i.id}>{i.nome}</option>)}
-              </select>
+            <Field label="Instrutor atribuído">
+              {instrutor ? (
+                <div className="border border-border bg-secondary px-4 py-4">
+                  <div className="font-bold">{instrutor.nome}</div>
+                  <p className="text-sm text-muted-foreground mt-1">A aula fica automaticamente associada a este instrutor.</p>
+                </div>
+              ) : (
+                <div role="alert" className="border border-destructive bg-destructive/5 px-4 py-4">
+                  <div className="font-bold">Ainda não tem um instrutor atribuído.</div>
+                  <p className="text-sm text-muted-foreground mt-1">Contacte a escola para fazer a atribuição antes de marcar uma aula prática.</p>
+                </div>
+              )}
             </Field>
 
             <Field label="Data">
@@ -119,7 +136,7 @@ function MarcarPratica() {
             <Field label="Hora">
               {(!instrutorId || !data) ? (
                 <p className="text-sm text-muted-foreground font-mono">
-                  {!instrutorId ? "Selecione primeiro um instrutor." : "Selecione uma data."}
+                  {!instrutorId ? "A escola tem de atribuir um instrutor antes da marcação." : "Selecione uma data."}
                 </p>
               ) : (
                 <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -144,10 +161,10 @@ function MarcarPratica() {
 
             <label className="flex items-start gap-3 p-4 border border-border bg-secondary text-sm cursor-pointer">
               <input type="checkbox" checked={aceite} onChange={(e) => setAceite(e.target.checked)} className="mt-1" />
-              <span>A marcação da aula prática constitui apenas um pedido de agendamento. A aula apenas ficará confirmada após aprovação do instrutor escolhido. Caso seja recusada deverá selecionar outro horário.</span>
+              <span>A marcação da aula prática constitui apenas um pedido de agendamento. A aula apenas ficará confirmada após aprovação do instrutor atribuído. Caso seja recusada deverá selecionar outro horário.</span>
             </label>
 
-            <button onClick={submeter} disabled={loading}
+            <button onClick={submeter} disabled={loading || !instrutorId}
               className="w-full py-4 bg-primary text-primary-foreground font-bold uppercase tracking-widest text-sm hover:brightness-110 disabled:opacity-50">
               {loading ? "A enviar..." : "Enviar Pedido"}
             </button>
