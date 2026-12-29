@@ -33,6 +33,7 @@ export function SiteNav() {
           {!comSessao && (
             <Link
               to="/auth"
+              search={{ area: "escola" }}
               className="hidden sm:inline-flex px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-foreground text-white hover:opacity-90 transition-all"
             >
               Área da Escola

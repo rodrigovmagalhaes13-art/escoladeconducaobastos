@@ -38,7 +38,7 @@ function Home() {
             <Link to="/auth" className="px-6 md:px-10 py-4 md:py-5 bg-primary text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:brightness-110 transition-all">
               Área de Aluno
             </Link>
-            <Link to="/auth" className="px-6 md:px-10 py-4 md:py-5 bg-foreground text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:opacity-90 transition-all">
+            <Link to="/auth" search={{ area: "escola" }} className="px-6 md:px-10 py-4 md:py-5 bg-foreground text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:opacity-90 transition-all">
               Área da Escola
             </Link>
           </div>

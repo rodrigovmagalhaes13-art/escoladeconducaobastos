@@ -9,9 +9,11 @@ import logoAsset from "@/assets/logo-bastos.png.asset.json";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({
+  validateSearch: (search: Record<string, unknown>): { area?: "escola" } =>
+    search["area"] === "escola" ? { area: "escola" } : {},
+  head: ({ match }) => ({
     meta: [
-      { title: "Área de Aluno — Escola de Condução Bastos" },
+      { title: match.search.area === "escola" ? "Área da Escola — Escola de Condução Bastos" : "Área de Aluno — Escola de Condução Bastos" },
       { name: "description", content: "Inicie sessão ou crie a sua conta na Escola de Condução Bastos para marcar aulas e acompanhar a sua formação." },
       { property: "og:title", content: "Área de Aluno — Escola de Condução Bastos" },
       { property: "og:description", content: "Inicie sessão ou crie a sua conta para marcar aulas e acompanhar a sua formação." },
@@ -26,6 +28,7 @@ type Modo = "entrar" | "registar" | "recuperar";
 
 function AuthPage() {
   const navigate = useNavigate();
+  const escola = Route.useSearch().area === "escola";
   const [modo, setModo] = useState<Modo>("entrar");
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
@@ -100,9 +103,10 @@ function AuthPage() {
       </div>
       <div className="flex-1 flex items-start sm:items-center justify-center px-4 pb-12">
         <div className="w-full max-w-md bg-background border border-border p-6 sm:p-8">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tighter mb-2">Área de Aluno</h1>
-          <p className="text-muted-foreground mb-6 text-sm">Alunos, instrutores e secretaria entram aqui.</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tighter mb-2">{escola ? "Área da Escola" : "Área de Aluno"}</h1>
+          <p className="text-muted-foreground mb-6 text-sm">{escola ? "Acesso reservado a instrutores e secretaria." : "Inicie sessão ou crie a sua conta de aluno."}</p>
 
+          {escola && <p className="text-xs text-muted-foreground mb-6">Aluno? <Link to="/auth" search={{}} className="text-primary underline">Aceder à Área de Aluno</Link></p>}
           {enviado ? (
             <div className="text-center py-4">
               <MailCheck className="size-10 text-primary mx-auto mb-4" aria-hidden />
@@ -116,7 +120,7 @@ function AuthPage() {
             </div>
           ) : (
             <>
-              {modo !== "recuperar" && (
+              {modo !== "recuperar" && !escola && (
                 <div role="tablist" className="grid grid-cols-2 border border-border mb-6">
                   {(["entrar", "registar"] as const).map((m) => (
                     <button key={m} type="button" role="tab" aria-selected={modo === m} onClick={() => mudar(m)}
@@ -136,7 +140,7 @@ function AuthPage() {
                 </form>
               )}
 
-              {modo === "registar" && (
+              {modo === "registar" && !escola && (
                 <form onSubmit={registar} className="space-y-4">
                   <Campo label="Nome completo"><input autoComplete="name" required value={nome} onChange={(e) => setNome(e.target.value)} className={inputCls} /></Campo>
                   <Campo label="Email"><input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} /></Campo>

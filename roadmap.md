@@ -8,3 +8,5 @@
 - [ ] Administração (validar contas, alunos, instrutores, aulas, horários, exames, avisos, estatísticas, registos).
 - [ ] Site público: botão «Área de Aluno» e redirecionamento da marcação antiga.
 - [ ] Testes no navegador: registo, validação, permissões, marcações, aprovação e progresso.
+
+- [x] Separar a entrada «Área da Escola» da entrada «Área de Aluno» e testar ambas.
