@@ -20,3 +20,10 @@ export function destinoPorPapel(papel: Papel | null) {
   if (papel === "aluno") return "/aluno" as const;
   return "/pendente" as const;
 }
+
+// Uma entrada nunca abre automaticamente o painel da outra área.
+export function destinoDaEntrada(papel: Papel | null, escola: boolean) {
+  if (!papel) return "/pendente" as const;
+  if (escola ? papel === "aluno" : papel !== "aluno") return null;
+  return destinoPorPapel(papel);
+}

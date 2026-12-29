@@ -1,13 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import logoAsset from "@/assets/logo-bastos.png.asset.json";
 
 export function SiteNav() {
-  const [comSessao, setComSessao] = useState(false);
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setComSessao(!!data.session));
-  }, []);
   return (
     <nav className="fixed top-0 w-full z-50 border-b border-foreground/5 bg-background/80 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -28,9 +22,8 @@ export function SiteNav() {
             to="/auth"
             className="px-5 py-2.5 text-xs font-bold uppercase tracking-widest bg-primary text-white hover:brightness-110 transition-all"
           >
-            {comSessao ? "A minha área" : "Área de Aluno"}
+            Área de Aluno
           </Link>
-          {!comSessao && (
             <Link
               to="/auth"
               search={{ area: "escola" }}
@@ -38,7 +31,6 @@ export function SiteNav() {
             >
               Área da Escola
             </Link>
-          )}
         </div>
       </div>
     </nav>

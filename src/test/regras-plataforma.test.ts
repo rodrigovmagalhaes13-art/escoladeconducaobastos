@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escolherPapel, destinoPorPapel } from "@/lib/papeis";
+import { escolherPapel, destinoPorPapel, destinoDaEntrada } from "@/lib/papeis";
 import { contaParaProgresso } from "@/lib/estados";
 import { calcularProgresso } from "@/lib/progresso";
 import { podeCancelar, podeMarcar } from "@/lib/booking";
@@ -8,6 +8,17 @@ const HORA = 3600_000;
 const agora = new Date("2027-03-10T10:00:00").getTime();
 
 describe("acesso por tipo de utilizador", () => {
+  it("a entrada do aluno só abre o painel individual do aluno", () => {
+    expect(destinoDaEntrada("aluno", false)).toBe("/aluno");
+    expect(destinoDaEntrada("admin", false)).toBeNull();
+    expect(destinoDaEntrada("instrutor", false)).toBeNull();
+  });
+  it("a entrada da escola mantém os painéis da secretaria e instrutores separados", () => {
+    expect(destinoDaEntrada("admin", true)).toBe("/admin");
+    expect(destinoDaEntrada("instrutor", true)).toBe("/instrutor");
+    expect(destinoDaEntrada("aluno", true)).toBeNull();
+    expect(destinoDaEntrada(null, false)).toBe("/pendente");
+  });
   it("uma conta por validar não entra em nenhuma área", () => {
     expect(escolherPapel("pendente", ["aluno"])).toBeNull();
     expect(escolherPapel("recusada", ["admin"])).toBeNull();

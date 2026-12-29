@@ -2,12 +2,12 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { Bell, CalendarPlus, LayoutDashboard, ListChecks, TrendingUp, UserRound } from "lucide-react";
 import { AreaShell, type NavItem } from "@/components/area-shell";
 import { useNotificacoes } from "@/hooks/use-dados";
-import { destinoPorPapel } from "@/lib/papeis";
 
 export const Route = createFileRoute("/_authenticated/aluno")({
   head: () => ({ meta: [{ title: "Área de Aluno — Escola de Condução Bastos" }, { name: "robots", content: "noindex" }] }),
   beforeLoad: ({ context }) => {
-    if (context.conta.papel !== "aluno") throw redirect({ to: destinoPorPapel(context.conta.papel) });
+    if (!context.conta.papel) throw redirect({ to: "/pendente" });
+    if (context.conta.papel !== "aluno") throw redirect({ to: "/auth", search: {} });
   },
   component: AlunoLayout,
 });

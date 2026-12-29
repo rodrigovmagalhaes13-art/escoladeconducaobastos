@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { MailCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { carregarConta } from "@/lib/conta";
-import { destinoPorPapel } from "@/lib/papeis";
+import { destinoDaEntrada } from "@/lib/papeis";
 import { Campo, btnPrimario, inputCls } from "@/components/ui-bastos";
 import logoAsset from "@/assets/logo-bastos.png.asset.json";
 import { toast } from "sonner";
@@ -28,6 +29,7 @@ type Modo = "entrar" | "registar" | "recuperar";
 
 function AuthPage() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const escola = Route.useSearch().area === "escola";
   const [modo, setModo] = useState<Modo>("entrar");
   const [nome, setNome] = useState("");
@@ -37,16 +39,30 @@ function AuthPage() {
   const [aceite, setAceite] = useState(false);
   const [loading, setLoading] = useState(false);
   const [enviado, setEnviado] = useState<null | "registo" | "recuperacao">(null);
+  const [contaDeOutraArea, setContaDeOutraArea] = useState(false);
 
   async function encaminhar() {
     const conta = await carregarConta();
-    if (conta) navigate({ to: destinoPorPapel(conta.papel), replace: true });
+    if (!conta) { setContaDeOutraArea(false); return; }
+    const destino = destinoDaEntrada(conta.papel, escola);
+    setContaDeOutraArea(destino === null);
+    if (destino) navigate({ to: destino, replace: true });
   }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => { if (data.session) void encaminhar(); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [escola]);
+
+  async function trocarConta() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    const { error } = await supabase.auth.signOut();
+    if (error) { toast.error("Não foi possível terminar a sessão. Tente novamente."); return; }
+    setContaDeOutraArea(false);
+    setEmail("");
+    mudar("entrar");
+  }
 
   async function entrar(e: FormEvent) {
     e.preventDefault();
@@ -106,7 +122,17 @@ function AuthPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tighter mb-2">{escola ? "Área da Escola" : "Área de Aluno"}</h1>
           <p className={`text-muted-foreground ${escola ? "mb-10" : "mb-6"} text-sm`}>{escola ? "Acesso reservado a instrutores e administração." : "Inicie sessão ou crie a sua conta de aluno."}</p>
 
-          {enviado ? (
+          {contaDeOutraArea ? (
+            <div className="space-y-4" role="status">
+              <p className="text-sm text-muted-foreground">{escola
+                ? "Tem uma sessão de aluno iniciada. Esta entrada é reservada à secretaria e aos instrutores."
+                : "Tem uma sessão da escola iniciada. Para ver o painel individual de um aluno, entre com a conta desse aluno."}</p>
+              <button type="button" className={`${btnPrimario} w-full`} onClick={trocarConta}>Entrar com outra conta</button>
+              <Link to="/auth" search={escola ? {} : { area: "escola" }} className="block text-center text-sm text-primary underline">
+                {escola ? "Aceder à Área de Aluno" : "Aceder à Área da Escola"}
+              </Link>
+            </div>
+          ) : enviado ? (
             <div className="text-center py-4">
               <MailCheck className="size-10 text-primary mx-auto mb-4" aria-hidden />
               <h2 className="text-xl font-extrabold tracking-tight mb-2">Verifique o seu email</h2>
