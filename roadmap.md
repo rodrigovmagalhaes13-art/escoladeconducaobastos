@@ -13,3 +13,5 @@
 - [x] Repor o aspeto anterior dos painéis da secretaria e dos instrutores, preservando funcionalidades e áreas individuais dos alunos; navegação verificada em computador e telemóvel com dados simulados no teste.
 
 - [x] Corrigir a entrada «Área de Aluno» para não abrir a administração; testes de contas da escola e dois painéis individuais com dados simulados passaram.
+
+- [x] Demonstração isolada do painel do aluno para este teste, só com dados fictícios, sem alterar a confirmação das contas reais; verificada em computador e telemóvel, sem consultas a dados reais nem criação de contas.
