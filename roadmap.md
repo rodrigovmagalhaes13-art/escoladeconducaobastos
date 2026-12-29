@@ -10,3 +10,4 @@
 - [ ] Testes no navegador: registo, validação, permissões, marcações, aprovação e progresso.
 
 - [x] Repor a apresentação original da entrada «Área da Escola», mantendo a entrada dos alunos separada.
+- [x] Repor o aspeto anterior dos painéis da secretaria e dos instrutores, preservando funcionalidades e áreas individuais dos alunos; navegação verificada em computador e telemóvel com dados simulados no teste.

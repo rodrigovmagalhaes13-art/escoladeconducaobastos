@@ -34,19 +34,19 @@ function AdminArea() {
     refetchInterval: 60_000,
   });
   const items: NavItem[] = [
-    { key: "resumo", label: "Resumo", icon: LayoutDashboard },
-    { key: "contas", label: "Contas", icon: UserCheck, badge: pendentes },
+    { key: "resumo", label: "Dashboard", icon: LayoutDashboard },
     { key: "alunos", label: "Alunos", icon: Users },
     { key: "instrutores", label: "Instrutores", icon: GraduationCap },
     { key: "aulas", label: "Aulas", icon: CalendarDays },
+    { key: "contas", label: "Contas", icon: UserCheck, badge: pendentes },
     { key: "horarios", label: "Horários", icon: Clock },
     { key: "avisos", label: "Avisos", icon: Megaphone },
     { key: "registos", label: "Registo de alterações", icon: History },
     { key: "perfil", label: "O meu perfil", icon: UserRound },
   ];
   return (
-    <AreaShell area="Administração" nome={conta.nome} email={conta.email} items={items} active={seccao} onSelect={(k) => setSeccao(k as Seccao)}>
-      {seccao === "resumo" && <Resumo onVerContas={() => setSeccao("contas")} />}
+    <AreaShell classico area="Administração" subtitulo="Gestão completa da Escola de Condução Bastos." nome={conta.nome} email={conta.email} items={items} active={seccao} onSelect={(k) => setSeccao(k as Seccao)}>
+      {seccao === "resumo" && <Resumo classico onVerContas={() => setSeccao("contas")} />}
       {seccao === "contas" && <Contas />}
       {seccao === "alunos" && <Alunos />}
       {seccao === "instrutores" && <Instrutores />}

@@ -11,9 +11,10 @@ export type NavItem = { key: string; label: string; icon: LucideIcon; to?: LinkP
 const itemCls =
   "flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-left text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground";
 
-export function AreaShell({ area, nome, email, items, active, onSelect, children }: {
+export function AreaShell({ area, nome, email, items, active, onSelect, children, classico = false, titulo, subtitulo }: {
   area: string; nome: string; email: string; items: NavItem[];
   active?: string; onSelect?: (key: string) => void; children: ReactNode;
+  classico?: boolean; titulo?: string; subtitulo?: string;
 }) {
   const [aberto, setAberto] = useState(false);
   const queryClient = useQueryClient();
@@ -65,6 +66,39 @@ export function AreaShell({ area, nome, email, items, active, onSelect, children
       </span>
     </Link>
   );
+
+  if (classico) {
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        <header className="border-b border-border">
+          <div className="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+            <Link to="/" className="text-xl font-extrabold uppercase tracking-tighter">Bastos</Link>
+            <div className="flex items-center gap-4 min-w-0">
+              <span className="hidden sm:block text-xs text-muted-foreground truncate max-w-64">{nome || email}</span>
+              <button type="button" onClick={terminarSessao} className="flex items-center gap-2 border border-border px-3 py-2 text-xs font-bold uppercase tracking-widest hover:bg-secondary">
+                <LogOut className="size-4" aria-hidden /> Terminar sessão
+              </button>
+            </div>
+          </div>
+        </header>
+        <main className="max-w-7xl mx-auto px-6 py-12 min-w-0">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tighter mb-2">{titulo ?? area}</h1>
+          {subtitulo && <p className="text-muted-foreground text-sm mb-8">{subtitulo}</p>}
+          <nav aria-label={area} className="flex flex-wrap gap-2 mb-8 border-b border-border">
+            {items.map((it) => (
+              <button key={it.key} type="button" aria-label={it.label} aria-current={active === it.key ? "page" : undefined}
+                onClick={() => onSelect?.(it.key)}
+                className={`flex items-center gap-2 px-4 py-3 text-xs font-bold uppercase tracking-widest border-b-2 -mb-px ${active === it.key ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+                {it.label}
+                {!!it.badge && <span className="bg-destructive text-destructive-foreground text-[10px] font-mono px-1.5 py-0.5">{it.badge}</span>}
+              </button>
+            ))}
+          </nav>
+          {children}
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-secondary text-foreground lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">

@@ -8,7 +8,7 @@ async function n(q: PromiseLike<{ count: number | null }>) {
   return (await q).count ?? 0;
 }
 
-export function Resumo({ onVerContas }: { onVerContas: () => void }) {
+export function Resumo({ onVerContas, classico = false }: { onVerContas: () => void; classico?: boolean }) {
   const { data: s } = useQuery({
     queryKey: ["admin-estatisticas"],
     queryFn: async () => {
@@ -33,14 +33,29 @@ export function Resumo({ onVerContas }: { onVerContas: () => void }) {
   const v = (x: number | undefined) => x ?? "—";
   return (
     <div>
-      <Titulo titulo="Resumo" sub="Estatísticas gerais da Escola de Condução Bastos." />
+      {!classico && <Titulo titulo="Resumo" sub="Estatísticas gerais da Escola de Condução Bastos." />}
       {!!s?.pendentes && (
         <div className="bg-warning/20 border border-warning/50 p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
           <span className="text-sm font-bold">{s.pendentes} {s.pendentes === 1 ? "registo aguarda" : "registos aguardam"} validação.</span>
           <button type="button" className={btnPrimario} onClick={onVerContas}>Validar contas</button>
         </div>
       )}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {classico ? (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border">
+          {[
+            ["Alunos", s?.alunos], ["Instrutores ativos", s?.instrutores],
+            ["Teóricas realizadas", s?.teoricas], ["Práticas realizadas", s?.praticas],
+            ["Pedidos por decidir", s?.porDecidir], ["Alunos com conta", s?.comConta],
+            ["Registos por validar", s?.pendentes], ["Aulas nos próximos 7 dias", s?.proximas],
+            ["Faltas de comparência", s?.faltas], ["Exames aprovados", s?.aprovados],
+          ].map(([label, valor]) => (
+            <div key={label} className="bg-background p-4 sm:p-6 min-w-0">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</div>
+              <div className="text-4xl font-extrabold tracking-tighter mt-2">{valor ?? "—"}</div>
+            </div>
+          ))}
+        </div>
+      ) : <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Stat label="Alunos" valor={v(s?.alunos)} icon={Users} />
         <Stat label="Alunos com conta" valor={v(s?.comConta)} icon={UserCheck} />
         <Stat label="Registos por validar" valor={v(s?.pendentes)} icon={UserPlus} />
@@ -51,7 +66,7 @@ export function Resumo({ onVerContas }: { onVerContas: () => void }) {
         <Stat label="Aulas nos próximos 7 dias" valor={v(s?.proximas)} icon={CalendarClock} />
         <Stat label="Faltas de comparência" valor={v(s?.faltas)} icon={XCircle} />
         <Stat label="Exames aprovados" valor={v(s?.aprovados)} icon={CheckCircle2} />
-      </div>
+      </div>}
     </div>
   );
 }

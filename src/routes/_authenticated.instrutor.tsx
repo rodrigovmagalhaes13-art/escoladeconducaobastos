@@ -31,7 +31,7 @@ type AlunoResumo = { id: string; nome_completo: string; categoria: string; numer
 function InstrutorArea() {
   const { conta } = Route.useRouteContext();
   const qc = useQueryClient();
-  const [seccao, setSeccao] = useState<Seccao>("agenda");
+  const [seccao, setSeccao] = useState<Seccao>("pedidos");
 
   const { data: instrutorId } = useQuery({
     queryKey: ["meu-instrutor", conta.userId],
@@ -70,14 +70,11 @@ function InstrutorArea() {
   }
 
   return (
-    <AreaShell area="Área do Instrutor" nome={conta.nome} email={conta.email} items={items} active={seccao} onSelect={(k) => setSeccao(k as Seccao)}>
+    <AreaShell classico area="Área do Instrutor" titulo="A minha agenda" subtitulo="Pedidos e aulas práticas atribuídas a si." nome={conta.nome} email={conta.email} items={items} active={seccao} onSelect={(k) => setSeccao(k as Seccao)}>
       {!instrutorId && instrutorId !== undefined && <Vazio>A sua conta não está associada a um instrutor. Contacte a administração.</Vazio>}
       {seccao === "agenda" && (isLoading ? <p className="text-muted-foreground">A carregar…</p> : <Agenda aulas={aulas} onAtualizar={atualizar} />)}
       {seccao === "pedidos" && (
-        <div>
-          <Titulo titulo="Pedidos de aulas" sub="Pedidos de aulas práticas que lhe foram dirigidos." />
-          {pendentes.length === 0 ? <Vazio>Não tem pedidos por decidir.</Vazio> : <div className="space-y-3">{pendentes.map((a) => <AulaCartao key={a.id} aula={a} onAtualizar={atualizar} comData />)}</div>}
-        </div>
+        <PedidosClassicos aulas={aulas} loading={isLoading} onAtualizar={atualizar} />
       )}
       {seccao === "alunos" && <Alunos alunos={alunos} instrutorId={instrutorId ?? null} userId={conta.userId} />}
       {seccao === "disponibilidade" && (
@@ -94,12 +91,45 @@ function InstrutorArea() {
 
 type Atualizar = (id: string, estado: AulaEstado | null, observacoes?: string) => Promise<boolean>;
 
-function AulaCartao({ aula, onAtualizar, comData = false }: { aula: Aula; onAtualizar: Atualizar; comData?: boolean }) {
+function PedidosClassicos({ aulas, loading, onAtualizar }: { aulas: Aula[]; loading: boolean; onAtualizar: Atualizar }) {
+  const [filtro, setFiltro] = useState<"pendente" | "aceite" | "recusada" | "todos">("pendente");
+  const filtradas = aulas.filter((a) => filtro === "todos" || a.estado === filtro);
+  return (
+    <div>
+      <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Estado das aulas">
+        {(["pendente", "aceite", "recusada", "todos"] as const).map((f) => (
+          <button key={f} type="button" aria-pressed={filtro === f} onClick={() => setFiltro(f)}
+            className={`px-4 py-2 text-xs font-bold uppercase tracking-widest border ${filtro === f ? "bg-foreground text-background border-foreground" : "border-border hover:bg-secondary"}`}>
+            {f === "todos" ? "Todas" : f === "pendente" ? "Por aceitar" : f === "aceite" ? "Aceites" : "Recusadas"}
+          </button>
+        ))}
+      </div>
+      {loading ? <p className="text-muted-foreground">A carregar…</p> : filtradas.length === 0 ? <p className="text-muted-foreground">Nenhuma aula.</p> : (
+        <div className="border border-border">
+          <div className="hidden md:grid grid-cols-12 gap-4 px-4 py-3 border-b border-border bg-secondary font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+            <div className="col-span-3">Aluno</div><div className="col-span-1">Categoria</div>
+            <div className="col-span-2">Data</div><div className="col-span-1">Hora</div>
+            <div className="col-span-1">Estado</div><div className="col-span-4 text-right">Ações</div>
+          </div>
+          {filtradas.map((a) => <AulaCartao key={a.id} aula={a} onAtualizar={onAtualizar} comData classico />)}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AulaCartao({ aula, onAtualizar, comData = false, classico = false }: { aula: Aula; onAtualizar: Atualizar; comData?: boolean; classico?: boolean }) {
   const [notas, setNotas] = useState<string | null>(null);
   const comecou = inicioAula(aula.data, aula.hora).getTime() <= Date.now();
   return (
-    <div className="bg-background border border-border p-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-      <div className="min-w-0">
+    <div className={classico ? "bg-background p-4 grid gap-3 md:grid-cols-12 md:gap-4 border-b border-border last:border-0 items-center text-sm" : "bg-background border border-border p-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"}>
+      {classico ? <>
+        <div className="md:col-span-3 font-medium min-w-0 break-words">{aula.aluno_nome}</div>
+        <div className="md:col-span-1 font-mono text-xs">{aula.aluno_categoria}</div>
+        <div className="md:col-span-2 font-mono text-xs">{aula.data}</div>
+        <div className="md:col-span-1 font-mono text-xs">{hm(aula.hora)}</div>
+        <div className="md:col-span-1"><EstadoBadge estado={aula.estado} /></div>
+      </> : <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-sm font-bold">{hm(aula.hora)}</span>
           {comData && <span className="text-sm text-muted-foreground capitalize">{formatDataISO(aula.data)}</span>}
@@ -107,8 +137,8 @@ function AulaCartao({ aula, onAtualizar, comData = false }: { aula: Aula; onAtua
         </div>
         <div className="font-bold truncate mt-1">{aula.aluno_nome}</div>
         <div className="text-xs text-muted-foreground">Categoria {aula.aluno_categoria}{aula.observacoes && ` · ${aula.observacoes}`}</div>
-      </div>
-      <div className="flex flex-wrap gap-2 sm:justify-end">
+      </div>}
+      <div className={`flex flex-wrap gap-2 sm:justify-end ${classico ? "md:col-span-4" : ""}`}>
         {aula.estado === "pendente" && (
           <>
             <button type="button" className={`${btnSucesso} ${btnMini}`} onClick={() => onAtualizar(aula.id, "aceite")}>Aceitar</button>
@@ -174,7 +204,6 @@ function Agenda({ aulas, onAtualizar }: { aulas: Aula[]; onAtualizar: Atualizar 
 
   return (
     <div>
-      <Titulo titulo="A minha agenda" sub="Aulas práticas que lhe estão atribuídas." />
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div role="tablist" className="grid grid-cols-3 border border-border bg-background">
           {(["dia", "semana", "mes"] as const).map((v) => (
