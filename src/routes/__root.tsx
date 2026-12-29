@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "sonner";
-import logoAsset from "@/assets/logo-bastos.png.asset.json";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -56,14 +56,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Escola de Condução Bastos — Porto" },
-      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
+      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque as suas aulas na Área de Aluno." },
       { name: "author", content: "Escola de Condução Bastos" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "Escola de Condução Bastos — Porto" },
       { name: "twitter:title", content: "Escola de Condução Bastos — Porto" },
-      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
-      { name: "twitter:description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque a sua aula online." },
+      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque as suas aulas na Área de Aluno." },
+      { name: "twitter:description", content: "Escola de Condução Bastos no Porto: aulas teóricas, práticas, categorias A, B, C e D. Marque as suas aulas na Área de Aluno." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4563b4a4-6549-421f-96c3-24165080b7a7/id-preview-b25019c3--ee7274d2-4b1a-41b5-bdc4-b530fde53e2b.lovable.app-1784801197398.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4563b4a4-6549-421f-96c3-24165080b7a7/id-preview-b25019c3--ee7274d2-4b1a-41b5-bdc4-b530fde53e2b.lovable.app-1784801197398.png" },
     ],
@@ -91,6 +91,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />

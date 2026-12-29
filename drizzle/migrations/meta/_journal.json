@@ -8,6 +8,27 @@
       "when": 1797957167397,
       "tag": "0000_atribuir_instrutor_automaticamente_aulas_praticas",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798556679375,
+      "tag": "0001_novos_estados_e_papel_aluno",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798556824294,
+      "tag": "0002_plataforma_gestao_alunos_instrutores",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798556845239,
+      "tag": "0003_teoricas_48h_e_politicas_unificadas",
+      "breakpoints": true
     }
   ]
 }

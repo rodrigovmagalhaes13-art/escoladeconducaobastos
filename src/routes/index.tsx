@@ -6,11 +6,12 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Escola de Condução Bastos — Porto" },
-      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1, A2, B, C e CE. Marque a sua aula online." },
+      { name: "description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1, A2, B, C e CE. Marque as suas aulas na Área de Aluno." },
       { property: "og:title", content: "Escola de Condução Bastos — Porto" },
-      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1, A2, B, C e CE. Marque a sua aula online." },
+      { property: "og:description", content: "Escola de Condução Bastos no Porto: aulas teóricas e práticas, categorias A1, A2, B, C e CE. Marque as suas aulas na Área de Aluno." },
 
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -34,8 +35,8 @@ function Home() {
             Escola de<br />Condução<br />Bastos.
           </h1>
           <div className="flex flex-wrap gap-3 md:gap-4">
-            <Link to="/marcar" className="px-6 md:px-10 py-4 md:py-5 bg-primary text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:brightness-110 transition-all">
-              Marcar Aula
+            <Link to="/auth" className="px-6 md:px-10 py-4 md:py-5 bg-primary text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:brightness-110 transition-all">
+              Área de Aluno
             </Link>
             <Link to="/auth" className="px-6 md:px-10 py-4 md:py-5 bg-foreground text-white font-bold uppercase tracking-widest text-xs md:text-sm hover:opacity-90 transition-all">
               Área da Escola

@@ -12,13 +12,20 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
+import { Route as AuthenticatedAlunoRouteImport } from './routes/_authenticated.aluno'
 import { Route as AuthenticatedInstrutorRouteImport } from './routes/_authenticated.instrutor'
+import { Route as AuthenticatedPendenteRouteImport } from './routes/_authenticated.pendente'
 import { Route as MarcarIndexRouteImport } from './routes/marcar.index'
-import { Route as MarcarCancelarRouteImport } from './routes/marcar.cancelar'
-import { Route as MarcarMinhasRouteImport } from './routes/marcar.minhas'
-import { Route as MarcarPraticaRouteImport } from './routes/marcar.pratica'
-import { Route as MarcarTeoricaRouteImport } from './routes/marcar.teorica'
+import { Route as MarcarSplatRouteImport } from './routes/marcar.$'
+import { Route as AuthenticatedAlunoIndexRouteImport } from './routes/_authenticated.aluno.index'
+import { Route as AuthenticatedAlunoAulasRouteImport } from './routes/_authenticated.aluno.aulas'
+import { Route as AuthenticatedAlunoMarcarRouteImport } from './routes/_authenticated.aluno.marcar'
+import { Route as AuthenticatedAlunoNotificacoesRouteImport } from './routes/_authenticated.aluno.notificacoes'
+import { Route as AuthenticatedAlunoPerfilRouteImport } from './routes/_authenticated.aluno.perfil'
+import { Route as AuthenticatedAlunoProgressoRouteImport } from './routes/_authenticated.aluno.progresso'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,9 +41,24 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAlunoRoute = AuthenticatedAlunoRouteImport.update({
+  id: '/aluno',
+  path: '/aluno',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedInstrutorRoute = AuthenticatedInstrutorRouteImport.update({
@@ -44,112 +66,175 @@ const AuthenticatedInstrutorRoute = AuthenticatedInstrutorRouteImport.update({
   path: '/instrutor',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedPendenteRoute = AuthenticatedPendenteRouteImport.update({
+  id: '/pendente',
+  path: '/pendente',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const MarcarIndexRoute = MarcarIndexRouteImport.update({
   id: '/marcar/',
   path: '/marcar/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MarcarCancelarRoute = MarcarCancelarRouteImport.update({
-  id: '/marcar/cancelar',
-  path: '/marcar/cancelar',
+const MarcarSplatRoute = MarcarSplatRouteImport.update({
+  id: '/marcar/$',
+  path: '/marcar/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MarcarMinhasRoute = MarcarMinhasRouteImport.update({
-  id: '/marcar/minhas',
-  path: '/marcar/minhas',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAlunoIndexRoute = AuthenticatedAlunoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAlunoRoute,
 } as any)
-const MarcarPraticaRoute = MarcarPraticaRouteImport.update({
-  id: '/marcar/pratica',
-  path: '/marcar/pratica',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAlunoAulasRoute = AuthenticatedAlunoAulasRouteImport.update({
+  id: '/aulas',
+  path: '/aulas',
+  getParentRoute: () => AuthenticatedAlunoRoute,
 } as any)
-const MarcarTeoricaRoute = MarcarTeoricaRouteImport.update({
-  id: '/marcar/teorica',
-  path: '/marcar/teorica',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const AuthenticatedAlunoMarcarRoute =
+  AuthenticatedAlunoMarcarRouteImport.update({
+    id: '/marcar',
+    path: '/marcar',
+    getParentRoute: () => AuthenticatedAlunoRoute,
+  } as any)
+const AuthenticatedAlunoNotificacoesRoute =
+  AuthenticatedAlunoNotificacoesRouteImport.update({
+    id: '/notificacoes',
+    path: '/notificacoes',
+    getParentRoute: () => AuthenticatedAlunoRoute,
+  } as any)
+const AuthenticatedAlunoPerfilRoute =
+  AuthenticatedAlunoPerfilRouteImport.update({
+    id: '/perfil',
+    path: '/perfil',
+    getParentRoute: () => AuthenticatedAlunoRoute,
+  } as any)
+const AuthenticatedAlunoProgressoRoute =
+  AuthenticatedAlunoProgressoRouteImport.update({
+    id: '/progresso',
+    path: '/progresso',
+    getParentRoute: () => AuthenticatedAlunoRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/aluno': typeof AuthenticatedAlunoRouteWithChildren
   '/instrutor': typeof AuthenticatedInstrutorRoute
-  '/marcar/cancelar': typeof MarcarCancelarRoute
-  '/marcar/minhas': typeof MarcarMinhasRoute
-  '/marcar/pratica': typeof MarcarPraticaRoute
-  '/marcar/teorica': typeof MarcarTeoricaRoute
+  '/pendente': typeof AuthenticatedPendenteRoute
+  '/marcar/$': typeof MarcarSplatRoute
   '/marcar/': typeof MarcarIndexRoute
+  '/aluno/aulas': typeof AuthenticatedAlunoAulasRoute
+  '/aluno/marcar': typeof AuthenticatedAlunoMarcarRoute
+  '/aluno/notificacoes': typeof AuthenticatedAlunoNotificacoesRoute
+  '/aluno/perfil': typeof AuthenticatedAlunoPerfilRoute
+  '/aluno/progresso': typeof AuthenticatedAlunoProgressoRoute
+  '/aluno/': typeof AuthenticatedAlunoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/instrutor': typeof AuthenticatedInstrutorRoute
-  '/marcar/cancelar': typeof MarcarCancelarRoute
-  '/marcar/minhas': typeof MarcarMinhasRoute
-  '/marcar/pratica': typeof MarcarPraticaRoute
-  '/marcar/teorica': typeof MarcarTeoricaRoute
+  '/pendente': typeof AuthenticatedPendenteRoute
+  '/marcar/$': typeof MarcarSplatRoute
   '/marcar': typeof MarcarIndexRoute
+  '/aluno/aulas': typeof AuthenticatedAlunoAulasRoute
+  '/aluno/marcar': typeof AuthenticatedAlunoMarcarRoute
+  '/aluno/notificacoes': typeof AuthenticatedAlunoNotificacoesRoute
+  '/aluno/perfil': typeof AuthenticatedAlunoPerfilRoute
+  '/aluno/progresso': typeof AuthenticatedAlunoProgressoRoute
+  '/aluno': typeof AuthenticatedAlunoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth': typeof AuthRoute
+  '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/aluno': typeof AuthenticatedAlunoRouteWithChildren
   '/_authenticated/instrutor': typeof AuthenticatedInstrutorRoute
-  '/marcar/cancelar': typeof MarcarCancelarRoute
-  '/marcar/minhas': typeof MarcarMinhasRoute
-  '/marcar/pratica': typeof MarcarPraticaRoute
-  '/marcar/teorica': typeof MarcarTeoricaRoute
+  '/_authenticated/pendente': typeof AuthenticatedPendenteRoute
+  '/marcar/$': typeof MarcarSplatRoute
   '/marcar/': typeof MarcarIndexRoute
+  '/_authenticated/aluno/aulas': typeof AuthenticatedAlunoAulasRoute
+  '/_authenticated/aluno/marcar': typeof AuthenticatedAlunoMarcarRoute
+  '/_authenticated/aluno/notificacoes': typeof AuthenticatedAlunoNotificacoesRoute
+  '/_authenticated/aluno/perfil': typeof AuthenticatedAlunoPerfilRoute
+  '/_authenticated/aluno/progresso': typeof AuthenticatedAlunoProgressoRoute
+  '/_authenticated/aluno/': typeof AuthenticatedAlunoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth'
+    | '/privacidade'
+    | '/reset-password'
     | '/admin'
+    | '/aluno'
     | '/instrutor'
-    | '/marcar/cancelar'
-    | '/marcar/minhas'
-    | '/marcar/pratica'
-    | '/marcar/teorica'
+    | '/pendente'
+    | '/marcar/$'
     | '/marcar/'
+    | '/aluno/aulas'
+    | '/aluno/marcar'
+    | '/aluno/notificacoes'
+    | '/aluno/perfil'
+    | '/aluno/progresso'
+    | '/aluno/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/privacidade'
+    | '/reset-password'
     | '/admin'
     | '/instrutor'
-    | '/marcar/cancelar'
-    | '/marcar/minhas'
-    | '/marcar/pratica'
-    | '/marcar/teorica'
+    | '/pendente'
+    | '/marcar/$'
     | '/marcar'
+    | '/aluno/aulas'
+    | '/aluno/marcar'
+    | '/aluno/notificacoes'
+    | '/aluno/perfil'
+    | '/aluno/progresso'
+    | '/aluno'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/privacidade'
+    | '/reset-password'
     | '/_authenticated/admin'
+    | '/_authenticated/aluno'
     | '/_authenticated/instrutor'
-    | '/marcar/cancelar'
-    | '/marcar/minhas'
-    | '/marcar/pratica'
-    | '/marcar/teorica'
+    | '/_authenticated/pendente'
+    | '/marcar/$'
     | '/marcar/'
+    | '/_authenticated/aluno/aulas'
+    | '/_authenticated/aluno/marcar'
+    | '/_authenticated/aluno/notificacoes'
+    | '/_authenticated/aluno/perfil'
+    | '/_authenticated/aluno/progresso'
+    | '/_authenticated/aluno/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AuthRoute: typeof AuthRoute
-  MarcarCancelarRoute: typeof MarcarCancelarRoute
-  MarcarMinhasRoute: typeof MarcarMinhasRoute
-  MarcarPraticaRoute: typeof MarcarPraticaRoute
-  MarcarTeoricaRoute: typeof MarcarTeoricaRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  MarcarSplatRoute: typeof MarcarSplatRoute
   MarcarIndexRoute: typeof MarcarIndexRoute
 }
 
@@ -176,11 +261,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/aluno': {
+      id: '/_authenticated/aluno'
+      path: '/aluno'
+      fullPath: '/aluno'
+      preLoaderRoute: typeof AuthenticatedAlunoRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/instrutor': {
@@ -190,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInstrutorRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/pendente': {
+      id: '/_authenticated/pendente'
+      path: '/pendente'
+      fullPath: '/pendente'
+      preLoaderRoute: typeof AuthenticatedPendenteRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/marcar/': {
       id: '/marcar/'
       path: '/marcar'
@@ -197,45 +310,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarcarIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/marcar/cancelar': {
-      id: '/marcar/cancelar'
-      path: '/marcar/cancelar'
-      fullPath: '/marcar/cancelar'
-      preLoaderRoute: typeof MarcarCancelarRouteImport
+    '/marcar/$': {
+      id: '/marcar/$'
+      path: '/marcar/$'
+      fullPath: '/marcar/$'
+      preLoaderRoute: typeof MarcarSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/marcar/minhas': {
-      id: '/marcar/minhas'
-      path: '/marcar/minhas'
-      fullPath: '/marcar/minhas'
-      preLoaderRoute: typeof MarcarMinhasRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/aluno/': {
+      id: '/_authenticated/aluno/'
+      path: '/'
+      fullPath: '/aluno/'
+      preLoaderRoute: typeof AuthenticatedAlunoIndexRouteImport
+      parentRoute: typeof AuthenticatedAlunoRoute
     }
-    '/marcar/pratica': {
-      id: '/marcar/pratica'
-      path: '/marcar/pratica'
-      fullPath: '/marcar/pratica'
-      preLoaderRoute: typeof MarcarPraticaRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/aluno/aulas': {
+      id: '/_authenticated/aluno/aulas'
+      path: '/aulas'
+      fullPath: '/aluno/aulas'
+      preLoaderRoute: typeof AuthenticatedAlunoAulasRouteImport
+      parentRoute: typeof AuthenticatedAlunoRoute
     }
-    '/marcar/teorica': {
-      id: '/marcar/teorica'
-      path: '/marcar/teorica'
-      fullPath: '/marcar/teorica'
-      preLoaderRoute: typeof MarcarTeoricaRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/aluno/marcar': {
+      id: '/_authenticated/aluno/marcar'
+      path: '/marcar'
+      fullPath: '/aluno/marcar'
+      preLoaderRoute: typeof AuthenticatedAlunoMarcarRouteImport
+      parentRoute: typeof AuthenticatedAlunoRoute
+    }
+    '/_authenticated/aluno/notificacoes': {
+      id: '/_authenticated/aluno/notificacoes'
+      path: '/notificacoes'
+      fullPath: '/aluno/notificacoes'
+      preLoaderRoute: typeof AuthenticatedAlunoNotificacoesRouteImport
+      parentRoute: typeof AuthenticatedAlunoRoute
+    }
+    '/_authenticated/aluno/perfil': {
+      id: '/_authenticated/aluno/perfil'
+      path: '/perfil'
+      fullPath: '/aluno/perfil'
+      preLoaderRoute: typeof AuthenticatedAlunoPerfilRouteImport
+      parentRoute: typeof AuthenticatedAlunoRoute
+    }
+    '/_authenticated/aluno/progresso': {
+      id: '/_authenticated/aluno/progresso'
+      path: '/progresso'
+      fullPath: '/aluno/progresso'
+      preLoaderRoute: typeof AuthenticatedAlunoProgressoRouteImport
+      parentRoute: typeof AuthenticatedAlunoRoute
     }
   }
 }
 
+interface AuthenticatedAlunoRouteChildren {
+  AuthenticatedAlunoAulasRoute: typeof AuthenticatedAlunoAulasRoute
+  AuthenticatedAlunoMarcarRoute: typeof AuthenticatedAlunoMarcarRoute
+  AuthenticatedAlunoNotificacoesRoute: typeof AuthenticatedAlunoNotificacoesRoute
+  AuthenticatedAlunoPerfilRoute: typeof AuthenticatedAlunoPerfilRoute
+  AuthenticatedAlunoProgressoRoute: typeof AuthenticatedAlunoProgressoRoute
+  AuthenticatedAlunoIndexRoute: typeof AuthenticatedAlunoIndexRoute
+}
+
+const AuthenticatedAlunoRouteChildren: AuthenticatedAlunoRouteChildren = {
+  AuthenticatedAlunoAulasRoute: AuthenticatedAlunoAulasRoute,
+  AuthenticatedAlunoMarcarRoute: AuthenticatedAlunoMarcarRoute,
+  AuthenticatedAlunoNotificacoesRoute: AuthenticatedAlunoNotificacoesRoute,
+  AuthenticatedAlunoPerfilRoute: AuthenticatedAlunoPerfilRoute,
+  AuthenticatedAlunoProgressoRoute: AuthenticatedAlunoProgressoRoute,
+  AuthenticatedAlunoIndexRoute: AuthenticatedAlunoIndexRoute,
+}
+
+const AuthenticatedAlunoRouteWithChildren =
+  AuthenticatedAlunoRoute._addFileChildren(AuthenticatedAlunoRouteChildren)
+
 interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAlunoRoute: typeof AuthenticatedAlunoRouteWithChildren
   AuthenticatedInstrutorRoute: typeof AuthenticatedInstrutorRoute
+  AuthenticatedPendenteRoute: typeof AuthenticatedPendenteRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAlunoRoute: AuthenticatedAlunoRouteWithChildren,
   AuthenticatedInstrutorRoute: AuthenticatedInstrutorRoute,
+  AuthenticatedPendenteRoute: AuthenticatedPendenteRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -246,10 +405,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AuthRoute: AuthRoute,
-  MarcarCancelarRoute: MarcarCancelarRoute,
-  MarcarMinhasRoute: MarcarMinhasRoute,
-  MarcarPraticaRoute: MarcarPraticaRoute,
-  MarcarTeoricaRoute: MarcarTeoricaRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  MarcarSplatRoute: MarcarSplatRoute,
   MarcarIndexRoute: MarcarIndexRoute,
 }
 export const routeTree = rootRouteImport
