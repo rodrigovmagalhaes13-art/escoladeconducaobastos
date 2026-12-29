@@ -9,4 +9,4 @@
 - [ ] Site público: botão «Área de Aluno» e redirecionamento da marcação antiga.
 - [ ] Testes no navegador: registo, validação, permissões, marcações, aprovação e progresso.
 
-- [x] Separar a entrada «Área da Escola» da entrada «Área de Aluno» e testar ambas.
+- [x] Repor a apresentação original da entrada «Área da Escola», mantendo a entrada dos alunos separada.

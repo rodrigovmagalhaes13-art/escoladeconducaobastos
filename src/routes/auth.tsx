@@ -94,19 +94,18 @@ function AuthPage() {
   function mudar(m: Modo) { setModo(m); setEnviado(null); setPassword(""); setConfirmar(""); }
 
   return (
-    <div className="min-h-screen bg-secondary text-foreground flex flex-col">
+    <div className={`min-h-screen ${escola ? "bg-background" : "bg-secondary"} text-foreground flex flex-col`}>
       <div className="p-6">
-        <Link to="/" className="inline-flex items-center gap-3">
+        {escola ? <Link to="/" className="text-xl font-extrabold uppercase tracking-tighter">Bastos</Link> : <Link to="/" className="inline-flex items-center gap-3">
           <img src={logoAsset.url} alt="Escola de Condução Bastos" className="h-11 w-auto" />
           <span className="text-sm font-extrabold uppercase tracking-tight leading-tight">Escola de Condução<br /><span className="text-primary">Bastos</span></span>
-        </Link>
+        </Link>}
       </div>
-      <div className="flex-1 flex items-start sm:items-center justify-center px-4 pb-12">
-        <div className="w-full max-w-md bg-background border border-border p-6 sm:p-8">
+      <div className={escola ? "flex-1 flex items-center justify-center px-6 py-12" : "flex-1 flex items-start sm:items-center justify-center px-4 pb-12"}>
+        <div className={escola ? "w-full max-w-md" : "w-full max-w-md bg-background border border-border p-6 sm:p-8"}>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tighter mb-2">{escola ? "Área da Escola" : "Área de Aluno"}</h1>
-          <p className="text-muted-foreground mb-6 text-sm">{escola ? "Acesso reservado a instrutores e secretaria." : "Inicie sessão ou crie a sua conta de aluno."}</p>
+          <p className={`text-muted-foreground ${escola ? "mb-10" : "mb-6"} text-sm`}>{escola ? "Acesso reservado a instrutores e administração." : "Inicie sessão ou crie a sua conta de aluno."}</p>
 
-          {escola && <p className="text-xs text-muted-foreground mb-6">Aluno? <Link to="/auth" search={{}} className="text-primary underline">Aceder à Área de Aluno</Link></p>}
           {enviado ? (
             <div className="text-center py-4">
               <MailCheck className="size-10 text-primary mx-auto mb-4" aria-hidden />
@@ -132,7 +131,7 @@ function AuthPage() {
               )}
 
               {modo === "entrar" && (
-                <form onSubmit={entrar} className="space-y-4">
+                <form onSubmit={entrar} className={escola ? "space-y-5" : "space-y-4"}>
                   <Campo label="Email"><input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} /></Campo>
                   <Campo label="Palavra-passe"><input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} /></Campo>
                   <button type="submit" disabled={loading} className={`${btnPrimario} w-full !py-4`}>{loading ? "A entrar…" : "Entrar"}</button>
@@ -166,6 +165,7 @@ function AuthPage() {
               )}
             </>
           )}
+          {escola && <p className="text-xs text-muted-foreground mt-6 text-center">Aluno? <Link to="/auth" search={{}} className="text-primary underline">Aceder à Área de Aluno</Link>.</p>}
         </div>
       </div>
     </div>
