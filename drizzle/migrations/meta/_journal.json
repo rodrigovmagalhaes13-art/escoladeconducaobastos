@@ -29,6 +29,13 @@
       "when": 1798556845239,
       "tag": "0003_teoricas_48h_e_politicas_unificadas",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798628272516,
+      "tag": "0004_reforco_seguranca_selecionado",
+      "breakpoints": true
     }
   ]
 }
