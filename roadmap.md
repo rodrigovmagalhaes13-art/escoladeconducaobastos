@@ -15,3 +15,5 @@
 - [x] Corrigir a entrada «Área de Aluno» para não abrir a administração; testes de contas da escola e dois painéis individuais com dados simulados passaram.
 
 - [x] Retirar a demonstração após o teste: a ligação antiga volta à entrada normal dos alunos; manter as confirmações das contas reais.
+
+- [x] Voltar a disponibilizar a demonstração fictícia a pedido do proprietário, sem alterar contas reais.
